@@ -14,21 +14,45 @@ def answer(facts: dict[str, Any], filters: list[tuple[str, str, str]]) -> str:
         return _single(facts)
     if not measures:
         return f"The result has {rows:,} rows."
+    if text := first_rows(facts):
+        return text
     m = measures[0]
     title = m["title"]
     if trend := m.get("trend"):
         change = f" ({change_of(trend, m['style'])})" if change_of(trend, m["style"]) else ""
         first, last = pair(trend["first"]["value"], trend["last"]["value"], m["style"])
-        return f"From {trend['first']['label']} to {trend['last']['label']}, {title.lower()} went from {first} to {last}{change}."
+        text = f"From {trend['first']['label']} to {trend['last']['label']}, {title.lower()} went from {first} to {last}{change}."
+        return text if (facts.get("cut") or {}).get("first") else among(facts, text, "From")  # the last six months are a development
     if m["min"] == m["max"]:
-        return f"{title} is {show_as(m['min'], m['style'])} in all {rows:,} rows." if m["count"] == rows else (
-            f"{title} is {show_as(m['min'], m['style'])} in {m['count']:,} of {rows:,} rows and empty in the others.")
+        return among(facts, f"{title} is {show_as(m['min'], m['style'])} in all {rows:,} rows." if m["count"] == rows else (
+            f"{title} is {show_as(m['min'], m['style'])} in {m['count']:,} of {rows:,} rows and empty in the others."), title)
     low, high = pair(m["min"], m["max"], m["style"])
     if (highest := m.get("highest")) and highest["ties"] == m["lowest"]["ties"] == 1:
         what = f"{title}: " if len(measures) > 1 else ""
-        return f"{what}{highest['label']} is highest at {high}; {m['lowest']['label']} is lowest at {low} ({rows:,} {'rows' if len(measures) > 1 else 'groups'}{without_value(m, rows)})."
-    return f"{title} ranges from {low} to {high} across {m['count']:,} rows" + (
-        f", with an average of {show_as(m['mean'], m['style'])}." if m["additive"] else ".")
+        return among(facts, f"{what}{highest['label']} is highest at {high}; {m['lowest']['label']} is lowest at {low} ({rows:,} {'rows' if len(measures) > 1 else 'groups'}{without_value(m, rows)}).")
+    return among(facts, f"{title} ranges from {low} to {high} across {m['count']:,} rows" + (
+        f", with an average of {show_as(m['mean'], m['style'])}." if m["additive"] else "."), title)
+
+
+def first_rows(facts: dict[str, Any]) -> str | None:
+    """The answer to "the 3 lowest": which rows the query picked, and by what."""
+    cut, rows = facts.get("cut"), facts["row_count"]
+    if not cut or not cut["by"]:
+        return None
+    start = f"The {rows:,} {'lowest' if cut['lowest'] else 'highest'} by {cut['title'].lower()}"
+    if rows > len(cut["rows"]):
+        (first, a), (last, b) = cut["rows"][0], cut["last"]
+        return f"{start} run from {first} ({show_as(a, cut['style'])}) to {last} ({show_as(b, cut['style'])})."
+    return f"{start}: " + ", ".join(f"{label} ({show_as(value, cut['style'])})" for label, value in cut["rows"]) + "."
+
+
+def among(facts: dict[str, Any], text: str, opening: str = "") -> str:
+    """Says so when the query picked only some rows. `opening` is the start of the sentence if it is not a name."""
+    if not facts.get("cut"):
+        return text
+    if opening and text.startswith(opening):
+        text = text[0].lower() + text[1:]
+    return f"Among these {facts['row_count']:,} rows, {text}"
 
 
 def _single(facts: dict[str, Any]) -> str:

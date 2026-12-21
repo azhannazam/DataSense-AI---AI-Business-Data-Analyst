@@ -11,6 +11,7 @@ from app.charts.spec import Column, Shape, classify, granularity, number_style, 
 from app.engine.results import cell
 
 ROWS_SHOWN = 30
+MOST_NAMED = 5  # of the highest or lowest rows that a query picked
 LABEL = 60  # longer names are cut in a summary
 
 
@@ -74,8 +75,9 @@ def key_columns(shape: Shape) -> list[Column]:
     return [c for c in shape.columns if c.kind in ("category", "time")]
 
 
-def compute(table: pa.Table, truncated: bool) -> dict[str, Any]:
-    """Row count, statistics per measure, extremes, first-to-last change, and the first rows."""
+def compute(table: pa.Table, truncated: bool, picked: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Row count, statistics per measure, extremes, first-to-last change, and the first rows. `picked` comes from
+    `selection.picked` and says that the query kept only some of the rows."""
     shape = classify(table)
     keys, measures = key_columns(shape), shape.of("number")
     units = [period_unit(c) for c in keys]
@@ -89,6 +91,7 @@ def compute(table: pa.Table, truncated: bool) -> dict[str, Any]:
     names = [name(i) for i in range(shape.rows)] if keys else []
     unique = len({raw_name(i) for i in range(shape.rows)}) == len(set(names)) == len(names) if keys else True  # otherwise a row is one record among several with that name
     times = shape.of("time")
+    cut = truncated or picked is not None and (picked["limit"] is None or shape.rows >= picked["limit"])  # LIMIT 10 with 4 groups leaves nothing out
     facts: dict[str, Any] = {"row_count": shape.rows, "truncated": truncated, "keys": [title_of(c.name) for c in keys], "unique": unique,
                              "units": [u for u in units if u], "measures": [], "rows": []}
     for c in measures:
@@ -105,7 +108,7 @@ def compute(table: pa.Table, truncated: bool) -> dict[str, Any]:
             stats |= {"highest": {"label": names[top[0]], "value": top[1], "ties": values.count(top[1])},
                       "lowest": {"label": names[low[0]], "value": low[1], "ties": values.count(low[1])}}
             ranked = sorted(pairs, key=lambda p: -p[1])[:4]
-            if not times and "rank" not in c.name.lower() and len(values) > 2 and len({v for _, v in ranked}) == len(ranked):  # without ties a place is a place
+            if not cut and not times and "rank" not in c.name.lower() and len(values) > 2 and len({v for _, v in ranked}) == len(ranked):  # without ties a place is a place
                 stats["ranking"] = [(names[i], v) for i, v in ranked[:3]]
         ordered = sorted((p for p in pairs if times[0].values[p[0]] is not None), key=lambda p: times[0].values[p[0]]) if times else []
         if len(keys) == 1 and unique and len(ordered) > 1:
@@ -121,6 +124,13 @@ def compute(table: pa.Table, truncated: bool) -> dict[str, Any]:
                 if best and sign * best[0] > 0 and sum(s[0] == best[0] for s in steps) == 1:
                     stats["trend"][kind] = {end: {"label": names[p[0]], "value": p[1]} for end, p in (("from", best[1]), ("to", best[2]))}
         facts["measures"].append(stats)
+    if cut:
+        facts["cut"] = {"by": None, "first": bool(picked and picked["limit"])}  # first: the rows that come first in an order
+        decides = next((c for c in measures if picked and picked["by"] and c.name.lower() == picked["by"].lower()), None)
+        kept = [v for raw in decides.values if (v := number(raw)) is not None] if decides else []
+        if picked and decides and names and unique and not truncated and len(kept) == shape.rows > 1 and kept == sorted(kept, reverse=not picked["lowest"]):
+            facts["cut"] |= {"by": decides.name, "title": title_of(decides.name), "style": number_style([decides]), "lowest": picked["lowest"],
+                            "rows": list(zip(names, kept, strict=True))[:MOST_NAMED], "last": (names[-1], kept[-1])}
     for i in range(min(shape.rows, ROWS_SHOWN)):
         facts["rows"].append({"label": names[i] if keys else None, "parts": [label(c.values[i], c, unit) for c, unit in zip(keys, units, strict=True)],
                               "values": {c.name: number(c.values[i]) for c in measures}})

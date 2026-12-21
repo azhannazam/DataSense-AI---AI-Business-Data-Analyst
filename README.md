@@ -69,6 +69,8 @@ You need 16 GB of memory, about 10 GB of disk space, [Docker](https://www.docker
 
 ```bash
 ollama pull qwen2.5-coder:7b
+git clone https://github.com/azhannazam/DataSense-AI---AI-Business-Data-Analyst.git datasense-ai
+cd datasense-ai
 ```
 
 On Linux, Ollama must also accept connections from Docker: set `OLLAMA_HOST=0.0.0.0` for its service, and keep port 11434 closed in the firewall.
@@ -76,6 +78,8 @@ On Linux, Ollama must also accept connections from Docker: set `OLLAMA_HOST=0.0.
 After the model and the images are downloaded, no internet connection is needed.
 
 ## 7. Run it locally
+
+In the project folder:
 
 ```bash
 docker compose up --build -d
@@ -85,20 +89,24 @@ Open <http://localhost:3000> and create the administrator. Then upload a file fr
 
 To use another port or other limits, copy `.env.example` to `.env` and change it there. `docker compose down` stops the app and keeps the data; adding `-v` deletes the data.
 
+If the administrator's password is lost, set a new one with `docker compose exec backend python scripts/create_admin.py USERNAME --reset-password`. To load all the sample files at once, create the administrator and run `docker compose exec backend python scripts/seed_demo.py`.
+
 <details>
 <summary>Without Docker, for development</summary>
 
-Needs Python 3.11 or 3.12 and Node.js 22. On Windows, use `backend\.venv\Scripts\python` instead of `backend/.venv/bin/python`.
+Needs Python 3.12 and Node.js 22. On Windows, use `backend\.venv\Scripts\python` instead of `backend/.venv/bin/python`. With Python 3.11, leave out `-c backend/constraints.txt`; the versions are then not the tested ones.
 
 ```bash
 python -m venv backend/.venv
-backend/.venv/bin/python -m pip install -e "backend[dev]"
+backend/.venv/bin/python -m pip install -e "backend[dev]" -c backend/constraints.txt
 cd frontend && npm ci && cd ..
-python scripts/check_env.py
+backend/.venv/bin/python scripts/check_env.py
 
 cd backend && .venv/bin/python -m uvicorn app.main:app --port 8000   # first terminal
 cd frontend && npm run dev                                           # second terminal
 ```
+
+Open the address that the second terminal shows, normally <http://localhost:3000>. `HOST` and `FRONTEND_PORT` in `.env` only apply to Docker. The two scripts above run here as `backend/.venv/bin/python scripts/…`.
 
 | Check | Command |
 |---|---|

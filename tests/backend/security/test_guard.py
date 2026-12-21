@@ -1,5 +1,7 @@
 """The guard's accept and reject tables (specification 9.5 and 13.2)."""
 
+import time
+
 import duckdb
 import pytest
 from hypothesis import given, settings
@@ -265,6 +267,13 @@ def test_feedback_names_the_closest_columns_and_tables():
     ("SELECT region FROM sales s JOIN targets t ON s.region = t.region", "AMBIGUOUS_COLUMN", ["(s, t)", "s.region"]),
     ("WITH a AS (SELECT region FROM sales) SELECT region FROM a JOIN (SELECT region FROM targets) b ON a.region = b.region",
      "AMBIGUOUS_COLUMN", ["(a, b)", "a.region"]),
+    ("WITH a AS (SELECT * FROM sales) SELECT region FROM a JOIN targets b ON a.region = b.region", "AMBIGUOUS_COLUMN", ["(a, b)", "a.region"]),
+    ("SELECT region FROM (SELECT s.* FROM sales s) a JOIN targets b ON a.region = b.region", "AMBIGUOUS_COLUMN", ["(a, b)"]),
+    ("SELECT region FROM (SELECT region FROM sales) JOIN (SELECT region FROM targets) ON true", "AMBIGUOUS_COLUMN", ["give each subquery a name"]),
+    ("WITH a(x) AS (SELECT region FROM sales) SELECT x FROM a JOIN (SELECT region FROM targets) b(x) ON true", "AMBIGUOUS_COLUMN", ["(a, b)", "a.x"]),
+    ("WITH a AS (SELECT region FROM sales UNION ALL SELECT region FROM targets) SELECT region FROM a JOIN targets b ON a.region = b.region", "AMBIGUOUS_COLUMN", ["(a, b)"]),
+    ("SELECT region FROM (SELECT region FROM sales JOIN targets USING (region)) a JOIN targets b ON a.region = b.region", "AMBIGUOUS_COLUMN", ["(a, b)", "a.region"]),
+    ("SELECT target FROM sales WHERE EXISTS (SELECT region FROM sales JOIN targets USING (region))", "UNKNOWN_COLUMN", ["target is a column of targets"]),
     ("SELECT SUM(revenue)", "UNKNOWN_COLUMN", ["revenue is a column of sales", "FROM"]),
     ("SELECT target FROM sales", "UNKNOWN_COLUMN", ["target is a column of targets", "JOIN"]),
     ("SELECT x.region FROM sales s", "UNKNOWN_COLUMN", ["x.region is not available", "alias"]),
@@ -276,6 +285,20 @@ def test_feedback_never_denies_a_column_that_exists(sql, code, parts):
     assert verdict.safe_sql is None and [v.code for v in verdict.violations] == [code]
     assert all(part in verdict.summary for part in parts), verdict.summary
     assert "does not exist" not in verdict.summary and "closest" not in verdict.summary
+
+
+def test_the_message_for_stars_on_stars_comes_at_once():
+    """Every star was followed again for each column: seconds for one refusal (QA of Phase 7)."""
+    levels = ", ".join(f"c{i} AS (SELECT *,*,*,* FROM c{i - 1})" for i in range(1, 6))
+    started = time.perf_counter()
+    verdict = check(f"WITH c0 AS (SELECT 1 AS one), {levels} SELECT {','.join(['region'] * 500)} FROM c5")
+    assert verdict.safe_sql is None and time.perf_counter() - started < 2
+
+
+def test_a_query_the_library_cannot_resolve_is_rejected_with_a_reason():
+    """Found by QA in Phase 7: this ended in "Something went wrong"."""
+    verdict = check("SELECT (SELECT region, * LIMIT 1) FROM sales")
+    assert verdict.safe_sql is None and verdict.violations[0].code == "PARSE_ERROR"
 
 
 def test_safe_sql_cannot_be_made_elsewhere():

@@ -29,6 +29,7 @@ from app.nl2sql.allowed_functions import (
 )
 
 logging.getLogger("sqlglot").setLevel(logging.ERROR)
+logger = logging.getLogger(__name__)
 
 DIALECT = "duckdb"
 MAX_JOINS = 6
@@ -298,22 +299,55 @@ def _expansion(root: exp.Expression, schema: Schema) -> None:
             raise _Rejected(Violation("TOO_COMPLEX", "aliases that build on each other, or repeated stars, make it too large"))
 
 
+def _output(source: exp.Expression, schema: Schema, known: dict[int, set[str]]) -> set[str]:
+    """The column names a table, WITH query or subquery offers. For messages only, so an odd case may give too few.
+    `known` keeps the names per query, so that stars on stars are followed once."""
+    if given := {c.name.lower() for c in (source.args.get("alias") or exp.TableAlias()).args.get("columns") or []}:
+        return given  # a(x, y)
+    query = source.this if isinstance(source, exp.Subquery) else source
+    if isinstance(source, exp.Table):
+        cte = _visible_ctes(source).get(source.name.lower())
+        if cte is None:
+            return {c.lower() for c in schema.get(source.name.lower(), {})}
+        if given := {c.name.lower() for c in (cte.args.get("alias") or exp.TableAlias()).args.get("columns") or []}:
+            return given
+        query = cte.this
+    while isinstance(query, exp.SetOperation | exp.Subquery):
+        query = query.this
+    if not isinstance(query, exp.Select):
+        return set()
+    if id(query) in known:
+        return known[id(query)]
+    names = known[id(query)] = set()
+    for p in query.expressions:
+        if isinstance(p, exp.Star) or isinstance(p, exp.Column) and isinstance(p.this, exp.Star):
+            for inner in _sources(query):
+                if isinstance(p, exp.Star) or inner.alias_or_name.lower() == p.table.lower():
+                    names |= _output(inner, schema, known)
+        else:
+            names.add(p.alias_or_name.lower())
+    return names
+
+
+def _sources(select: exp.Expression) -> list[exp.Expression]:
+    parts = [select.args.get("from"), *(select.args.get("joins") or [])]
+    return [p.this for p in parts if p is not None and p.this is not None]
+
+
 def _sources_with(root: exp.Expression, column: str, schema: Schema) -> list[str]:
     """The names of the tables that make an unqualified column ambiguous, if there is such a place. For the message only."""
+    known: dict[int, set[str]] = {}
+    looked_at: set[int] = set()
     for node in root.find_all(exp.Column):
-        select = node.find_ancestor(exp.Select)
-        if node.name.lower() != column or node.table or select is None:
+        if node.name.lower() != column or node.table:
             continue
-        having = []
-        for part in [select.args.get("from"), *(select.args.get("joins") or [])]:
-            source = part.this if part is not None else None
-            query = source.this if isinstance(source, exp.Subquery) else None
-            if isinstance(source, exp.Table):
-                cte = _visible_ctes(source).get(source.name.lower())
-                query = cte.this if cte is not None else None
-            names = query.named_selects if isinstance(query, exp.Query) else schema.get(source.name.lower(), {}) if source else {}
-            if source is not None and column in {n.lower() for n in names}:
-                having.append(source.alias_or_name)
+        select = node.find_ancestor(exp.Select)
+        if select is None or id(select) in looked_at:
+            continue
+        looked_at.add(id(select))
+        if any(column in {u.name.lower() for u in j.args.get("using") or []} for j in select.args.get("joins") or []):
+            continue  # USING makes one column of the two
+        having = [source.alias_or_name for source in _sources(select) if column in _output(source, schema, known)]
         if len(having) > 1:
             return having
     return []
@@ -324,8 +358,10 @@ def _unresolved(root: exp.Expression, name: str, schema: Schema) -> Violation:
     column that exists the message says what to change."""
     column = name.split(".")[-1].lower()
     if "." not in name and (several := _sources_with(root, column, schema)):
-        return Violation("AMBIGUOUS_COLUMN", f"{column[:80]} is in more than one table of this query ({', '.join(several[:5])}); "
-                                             f"write the table in front, for example {several[0]}.{column[:80]}")
+        named = [n[:80] for n in several if n]
+        where = f" ({', '.join(named[:5])})" if named else ""
+        advice = f"write the table in front, for example {named[0]}.{column[:80]}" if named else "give each subquery a name and write it in front"
+        return Violation("AMBIGUOUS_COLUMN", f"{column[:80]} is in more than one table of this query{where}; {advice}")
     if owners := [t for t, columns in schema.items() if column in columns]:
         return Violation("UNKNOWN_COLUMN", f"{name[:80]} is not available in this part of the query; {column[:80]} is a column of "
                                            f"{', '.join(owners[:5])}, so read it with FROM or JOIN and use that name or its alias")
@@ -352,6 +388,11 @@ def _columns(root: exp.Expression, schema: Schema) -> exp.Expression:
         raise _Rejected(_unresolved(root, name, schema)) from exc
     except SqlglotError as exc:
         raise _Rejected(Violation("PARSE_ERROR", _first_line(str(exc)))) from exc
+    except RecursionError:
+        raise
+    except Exception as exc:  # noqa: BLE001 - the library stumbles over some unusual queries; what cannot be resolved does not run
+        logger.warning("columns could not be resolved: %s", type(exc).__name__)
+        raise _Rejected(Violation("PARSE_ERROR", "the columns of this query could not be resolved; write it in a simpler way")) from exc
 
 
 _parser = duckdb.connect(":memory:", config={"enable_external_access": "false", "threads": "1"})

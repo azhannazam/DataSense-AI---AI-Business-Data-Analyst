@@ -19,13 +19,13 @@ Browser (laptop/phone) → frontend `:3000` → `/api` proxy → FastAPI → SQL
 
 | Side | Responsibilities |
 |---|---|
-| Backend | Authentication, access checks, import, profiling, schema context, NL-to-SQL, guard, execution, charts, facts, narrative verification, detectors, jobs, audit, evaluation |
+| Backend | Authentication, access checks, import, profiling, schema context, NL-to-SQL, guard, execution, charts, facts, summary sentences, detectors, jobs, audit, evaluation |
 | Frontend | Workflow UI only. Renders server chart specs, never computes answers |
 
 ## Pipelines
 **Import.** validate and store → `PARSE_DATASET` (sniff, structure, types, preview) → `NEEDS_REVIEW` → confirm → `LOAD_DATASET` (convert, write DuckDB with `_row_id`, profile, roles) → `READY` → `ANOMALY_SCAN`.
 
-**NL-to-SQL.** rules router → schema context → Ollama structured JSON → schema validation → **guard** → read-only execution → zero-row hint / repair (≤ 2) → chart → facts → narrative → number check → template fallback.
+**NL-to-SQL.** rules router → schema context → Ollama structured JSON → schema validation → **guard** → read-only execution → zero-row hint / repair (≤ 2) → chart → facts → sentences written by code, of which the model chooses up to three (the standard sentence if its choice is invalid).
 
 **SQL security.** Six layers: prompt, guard, read-only connection, external access disabled and config locked, resource limits, per-dataset isolation. Details: [sql-safety.md](sql-safety.md).
 

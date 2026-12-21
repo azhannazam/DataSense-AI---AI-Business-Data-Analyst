@@ -37,7 +37,7 @@ def receive(filename: str, stream: BinaryIO) -> StoredUpload:
     cfg = get_config()
     suffix = Path(filename).suffix.lower()
     if suffix not in (".xlsx", ".csv"):
-        raise _unsupported(f"{suffix or 'Files without an extension'} files are not supported.")
+        raise _unsupported(f"{suffix} files are not supported." if suffix else "Files without an extension are not supported.")
     limit = cfg.max_upload_mb * 1024 * 1024
     incoming = cfg.data_path / "incoming"
     incoming.mkdir(parents=True, exist_ok=True)

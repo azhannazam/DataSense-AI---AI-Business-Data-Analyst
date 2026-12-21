@@ -25,6 +25,7 @@ from app.engine.duckdb_engine import engine
 from app.errors import AppError
 from app.models import AnomalyRun, Dataset, DatasetTable, Pin, Question, SqlAttempt, dumps, loads
 from app.narrative import facts, templates
+from app.narrative.selection import picked
 from app.narrative.service import narrate
 from app.nl2sql import guard, schema_context
 from app.nl2sql.router import route
@@ -334,7 +335,7 @@ def _store_outcome(question_id: int, outcome: Outcome, settings: RuntimeSettings
     if outcome.result is None or outcome.final is None or outcome.answer is None:
         raise RuntimeError("a result outcome without its result")
     table = results.storable(outcome.result.table)
-    shown = _present(table, outcome.result.truncated, outcome.answer.chart)  # takes time, so not while others wait to write
+    shown = _present(table, outcome.result.truncated, outcome.answer.chart, outcome.final.sql)  # takes time, so not while others wait to write
     with write_session() as db:
         question = questions.still_there(db, question_id)
         questions.store_result(question, outcome.result)
@@ -363,10 +364,10 @@ class Shown:
         question.chart_spec_json, question.chart_source, question.computed_facts_json = dumps(self.chart), self.chart_source, dumps(self.facts)
 
 
-def _present(table: pa.Table, truncated: bool, proposal: dict[str, Any] | None) -> Shown:
+def _present(table: pa.Table, truncated: bool, proposal: dict[str, Any] | None, sql: str | None) -> Shown:
     """Choose the chart and compute the facts for a result."""
     chart, source = charts.choose(table, proposal, truncated)
-    return Shown(chart, source, facts.compute(table, truncated))
+    return Shown(chart, source, facts.compute(table, truncated, picked(sql)))
 
 
 def change_chart(db: Session, question: Question, kind: str, x: str | None, y: list[str], series: str | None) -> None:
@@ -428,7 +429,7 @@ def run_edited_sql(question_id: int, sql: str) -> None:
     started = time.perf_counter()
     attempt = Attempt(0, "USER_EDIT", sql=sql)
     result = guarded_run(question_id, attempt, schema, path, settings)
-    shown = _present(results.storable(result.table), result.truncated, None)
+    shown = _present(results.storable(result.table), result.truncated, None, sql)
     computed = shown.facts
     with write_session() as db:
         question = questions.still_there(db, question_id)

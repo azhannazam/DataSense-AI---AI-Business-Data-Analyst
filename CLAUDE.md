@@ -18,4 +18,4 @@ A local web app that answers business questions about Excel and CSV files with S
 - Frontend: `cd frontend; npx prettier --check src; npx tsc -b; npx eslint src; npx vitest run`
 - Browser: `cd tests/e2e; npx playwright test` (about 4 minutes, scripted model)
 
-A changed prompt gets a new file name and version in `backend/app/prompts/__init__.py`. Design decisions are in `docs/technical-design.md` (D1 to D32).
+A changed prompt gets a new file name and version in `backend/app/prompts/__init__.py`. Design decisions are in `docs/technical-design.md` (D1 to D34).
