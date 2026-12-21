@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* Ledger palette: green-tinted neutrals, one action colour, amber kept for anomalies. */
+@theme {
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #16231f;
+  --color-muted: #56655f;
+  --color-line: #d9e0db;
+  --color-paper: #f4f6f3;
+  --color-panel: #ffffff;
+  --color-wash: #eaf0ec;
+  --color-brand: #0c6a57;
+  --color-brand-dark: #084e40;
+  --color-brand-soft: #dcefe8;
+  --color-rail: #13241f;
+  --color-rail-text: #b9cbc4;
+  --color-warn: #8a5300;
+  --color-warn-soft: #fdf0d8;
+  --color-bad: #a8321f;
+  --color-bad-soft: #fbe6e1;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  button,
+  [role="button"],
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+@utility panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: 0.625rem;
+}
+@utility input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.7rem;
+  background: white;
+  color: var(--color-ink);
+  border: 1px solid #b4c0ba;
+  border-radius: 0.45rem;
+  font-size: 1rem;
+  @media (min-width: 768px) {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

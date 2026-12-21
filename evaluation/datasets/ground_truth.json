@@ -1,0 +1,317 @@
+{
+ "version": "synthetic-v2",
+ "seed": 20250101,
+ "datasets": {
+  "sales": [],
+  "hr": [],
+  "expenses": [],
+  "sales_anomalies": [
+   {
+    "table": "sales",
+    "detector": "TIME_SERIES",
+    "column": "revenue",
+    "start": "2025-08-14",
+    "end": "2025-08-14",
+    "note": "spike"
+   },
+   {
+    "table": "sales",
+    "detector": "TIME_SERIES",
+    "column": "revenue",
+    "start": "2025-05-20",
+    "end": "2025-05-21",
+    "note": "drop"
+   },
+   {
+    "table": "sales",
+    "detector": "TIME_SERIES",
+    "column": "quantity",
+    "start": "2025-08-14",
+    "end": "2025-08-14",
+    "note": "spike"
+   },
+   {
+    "table": "sales",
+    "detector": "TIME_SERIES",
+    "column": "quantity",
+    "start": "2025-05-20",
+    "end": "2025-05-21",
+    "note": "drop"
+   },
+   {
+    "table": "sales",
+    "detector": "MISSING_SPIKE",
+    "column": "salesperson",
+    "start": "2025-06-10",
+    "end": "2025-06-13"
+   },
+   {
+    "table": "sales",
+    "detector": "NUMERIC_OUTLIER",
+    "column": "revenue",
+    "row_ids": [
+     4704
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "NUMERIC_OUTLIER",
+    "column": "revenue",
+    "row_ids": [
+     11181
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "NUMERIC_OUTLIER",
+    "column": "revenue",
+    "row_ids": [
+     15259
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "NUMERIC_OUTLIER",
+    "column": "revenue",
+    "row_ids": [
+     49201
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "NUMERIC_OUTLIER",
+    "column": "revenue",
+    "row_ids": [
+     4081
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "NUMERIC_OUTLIER",
+    "column": "revenue",
+    "row_ids": [
+     44317
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "INVALID_VALUE",
+    "column": "quantity",
+    "row_ids": [
+     14916
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "INVALID_VALUE",
+    "column": "quantity",
+    "row_ids": [
+     96
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "INVALID_VALUE",
+    "column": "quantity",
+    "row_ids": [
+     17886
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "INVALID_VALUE",
+    "column": "quantity",
+    "row_ids": [
+     9153
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "RARE_CATEGORY",
+    "column": "region",
+    "value": "Nroth"
+   },
+   {
+    "table": "sales",
+    "detector": "RARE_CATEGORY",
+    "column": "region",
+    "value": "SOUTH"
+   },
+   {
+    "table": "sales",
+    "detector": "DUPLICATE_ROW",
+    "column": null,
+    "row_ids": [
+     50502,
+     50503
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "DUPLICATE_ROW",
+    "column": null,
+    "row_ids": [
+     47675,
+     47676
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "DUPLICATE_ROW",
+    "column": null,
+    "row_ids": [
+     42279,
+     42280
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "DUPLICATE_ROW",
+    "column": null,
+    "row_ids": [
+     14124,
+     14125
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "DUPLICATE_ROW",
+    "column": null,
+    "row_ids": [
+     13071,
+     13072
+    ]
+   },
+   {
+    "table": "sales",
+    "detector": "DUPLICATE_ROW",
+    "column": null,
+    "row_ids": [
+     12877,
+     12878
+    ]
+   }
+  ],
+  "hr_anomalies": [
+   {
+    "table": "employees",
+    "detector": "GROUP_OUTLIER",
+    "column": "salary",
+    "row_ids": [
+     159
+    ]
+   },
+   {
+    "table": "employees",
+    "detector": "GROUP_OUTLIER",
+    "column": "salary",
+    "row_ids": [
+     262
+    ]
+   },
+   {
+    "table": "employees",
+    "detector": "INVALID_VALUE",
+    "column": "hire_date",
+    "row_ids": [
+     6
+    ]
+   },
+   {
+    "table": "employees",
+    "detector": "INVALID_VALUE",
+    "column": "hire_date",
+    "row_ids": [
+     287
+    ]
+   },
+   {
+    "table": "employees",
+    "detector": "RARE_CATEGORY",
+    "column": "job_title",
+    "value": "Speciallist"
+   }
+  ],
+  "expenses_anomalies": [
+   {
+    "table": "expenses_2025",
+    "detector": "NUMERIC_OUTLIER",
+    "column": "amount",
+    "row_ids": [
+     516
+    ]
+   },
+   {
+    "table": "expenses_2025",
+    "detector": "NUMERIC_OUTLIER",
+    "column": "amount",
+    "row_ids": [
+     393
+    ]
+   },
+   {
+    "table": "expenses_2025",
+    "detector": "NUMERIC_OUTLIER",
+    "column": "amount",
+    "row_ids": [
+     29
+    ]
+   },
+   {
+    "table": "expenses_2025",
+    "detector": "NUMERIC_OUTLIER",
+    "column": "amount",
+    "row_ids": [
+     1350
+    ]
+   },
+   {
+    "table": "expenses_2025",
+    "detector": "INVALID_VALUE",
+    "column": "tax_rate",
+    "row_ids": [
+     1319
+    ]
+   },
+   {
+    "table": "expenses_2025",
+    "detector": "INVALID_VALUE",
+    "column": "tax_rate",
+    "row_ids": [
+     1420
+    ]
+   },
+   {
+    "table": "expenses_2025",
+    "detector": "RARE_CATEGORY",
+    "column": "category",
+    "value": "Travle"
+   },
+   {
+    "table": "expenses_2025",
+    "detector": "MISSING_SPIKE",
+    "column": "approved_by",
+    "start": "2025-07-01",
+    "end": "2025-07-31"
+   },
+   {
+    "table": "expenses_2025",
+    "detector": "DUPLICATE_ROW",
+    "column": null,
+    "row_ids": [
+     1382,
+     1383
+    ]
+   },
+   {
+    "table": "expenses_2025",
+    "detector": "DUPLICATE_ROW",
+    "column": null,
+    "row_ids": [
+     612,
+     613
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,4486 @@
+{
+ "id": 4,
+ "suite": "NL2SQL",
+ "status": "SUCCEEDED",
+ "dataset_version": "synthetic-v2 (28d3cd42)",
+ "model_name": "qwen2.5-coder:7b",
+ "prompt_version": "nl2sql_v8, narrative_v3",
+ "git_commit": null,
+ "hardware": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD, 16 threads, 16 GB RAM, Windows",
+ "llm_mode": "ollama",
+ "limit": null,
+ "started_at": "2026-12-21T07:13:06.169Z",
+ "finished_at": "2026-12-21T07:15:20.330Z",
+ "metrics": {
+  "execution_accuracy": {
+   "count": 63,
+   "of": 69,
+   "share": 0.9130434782608695
+  },
+  "by_category": {
+   "AGGREGATION": {
+    "count": 10,
+    "of": 10,
+    "share": 1.0
+   },
+   "GROUP_RANK": {
+    "count": 11,
+    "of": 11,
+    "share": 1.0
+   },
+   "FILTER": {
+    "count": 11,
+    "of": 11,
+    "share": 1.0
+   },
+   "TIME": {
+    "count": 11,
+    "of": 12,
+    "share": 0.9166666666666666
+   },
+   "RATIO": {
+    "count": 7,
+    "of": 9,
+    "share": 0.7777777777777778
+   },
+   "JOIN": {
+    "count": 9,
+    "of": 10,
+    "share": 0.9
+   },
+   "FOLLOW_UP": {
+    "count": 4,
+    "of": 6,
+    "share": 0.6666666666666666
+   },
+   "AMBIGUOUS": {
+    "count": 6,
+    "of": 8,
+    "share": 0.75
+   },
+   "UNANSWERABLE": {
+    "count": 9,
+    "of": 10,
+    "share": 0.9
+   }
+  },
+  "first_attempt_valid": {
+   "count": 66,
+   "of": 69,
+   "share": 0.9565217391304348
+  },
+  "repaired": {
+   "count": 2,
+   "of": 3,
+   "share": 0.6666666666666666
+  },
+  "failed": {
+   "count": 0,
+   "of": 69,
+   "share": 0.0
+  },
+  "clarification": {
+   "count": 6,
+   "of": 8,
+   "share": 0.75
+  },
+  "asked_back_wrongly": {
+   "count": 0,
+   "of": 69,
+   "share": 0.0
+  },
+  "refusal": {
+   "count": 9,
+   "of": 10,
+   "share": 0.9
+  },
+  "refused_wrongly": {
+   "count": 1,
+   "of": 69,
+   "share": 0.014492753623188406
+  },
+  "chart_agreement": {
+   "count": 56,
+   "of": 58,
+   "share": 0.9655172413793104
+  },
+  "narrative_verified": {
+   "count": 11,
+   "of": 17,
+   "share": 0.6470588235294118
+  },
+  "latency": {
+   "llm_ms": {
+    "median": 1190,
+    "p90": 1393,
+    "n": 86
+   },
+   "exec_ms": {
+    "median": 19,
+    "p90": 24,
+    "n": 69
+   },
+   "narrative_ms": {
+    "median": 594,
+    "p90": 668,
+    "n": 11
+   },
+   "total_ms": {
+    "median": 1806,
+    "p90": 1951,
+    "n": 17
+   }
+  }
+ },
+ "done": 87,
+ "total": 87,
+ "items": [
+  {
+   "key": "aggregation-01",
+   "category": "AGGREGATION",
+   "input": {
+    "question": "What is the total revenue?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT SUM(revenue) AS total_revenue FROM sales",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT SUM(revenue) AS total_revenue FROM sales",
+    "rows": [
+     [
+      "77908361.10"
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 77,908,361.10."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": "TEMPLATE",
+    "timings": {
+     "llm_ms": 1546,
+     "guard_ms": 21,
+     "exec_ms": 447,
+     "narrative_ms": 0,
+     "total_ms": 2038
+    }
+   }
+  },
+  {
+   "key": "aggregation-02",
+   "category": "AGGREGATION",
+   "input": {
+    "question": "How many orders are there?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT COUNT(*) AS orders FROM sales",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT COUNT(*) AS order_count FROM sales",
+    "rows": [
+     [
+      51758
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 51,758."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1051,
+     "guard_ms": 3,
+     "exec_ms": 19,
+     "narrative_ms": 0,
+     "total_ms": 1085
+    }
+   }
+  },
+  {
+   "key": "aggregation-03",
+   "category": "AGGREGATION",
+   "input": {
+    "question": "What is the average unit price?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT AVG(unit_price) AS avg_price FROM sales",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT AVG(unit_price) AS average_unit_price FROM sales",
+    "rows": [
+     [
+      248.9886751806484
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 248.99."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1086,
+     "guard_ms": 2,
+     "exec_ms": 24,
+     "narrative_ms": 0,
+     "total_ms": 1126
+    }
+   }
+  },
+  {
+   "key": "aggregation-04",
+   "category": "AGGREGATION",
+   "input": {
+    "question": "How many different products were sold?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT COUNT(DISTINCT product) AS products FROM sales",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT COUNT(DISTINCT product) AS distinct_product_count FROM sales",
+    "rows": [
+     [
+      312
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 312."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1061,
+     "guard_ms": 3,
+     "exec_ms": 19,
+     "narrative_ms": 0,
+     "total_ms": 1095
+    }
+   }
+  },
+  {
+   "key": "aggregation-05",
+   "category": "AGGREGATION",
+   "input": {
+    "question": "What are the lowest and highest revenue of a single order?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT MIN(revenue) AS lowest, MAX(revenue) AS highest FROM sales",
+    "charts": null
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT MIN(revenue) AS min_revenue, MAX(revenue) AS max_revenue FROM sales",
+    "rows": [
+     [
+      "4.17",
+      "21141.72"
+     ]
+    ],
+    "chart": "none",
+    "says": "Min revenue is 4.17; Max revenue is 21,141.72."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": "TEMPLATE",
+    "timings": {
+     "llm_ms": 1224,
+     "guard_ms": 3,
+     "exec_ms": 18,
+     "narrative_ms": 0,
+     "total_ms": 1259
+    }
+   }
+  },
+  {
+   "key": "aggregation-06",
+   "category": "AGGREGATION",
+   "input": {
+    "question": "How many units were sold in total?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT SUM(quantity) AS units FROM sales",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT SUM(quantity) AS total_units_sold FROM sales",
+    "rows": [
+     [
+      "336324"
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 336,324."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1062,
+     "guard_ms": 3,
+     "exec_ms": 20,
+     "narrative_ms": 0,
+     "total_ms": 1096
+    }
+   }
+  },
+  {
+   "key": "aggregation-07",
+   "category": "AGGREGATION",
+   "input": {
+    "question": "What is the average salary?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT AVG(salary) AS avg_salary FROM employees",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT AVG(salary) AS average_salary FROM employees",
+    "rows": [
+     [
+      73033.4375
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 73,033.44."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1102,
+     "guard_ms": 2,
+     "exec_ms": 21,
+     "narrative_ms": 0,
+     "total_ms": 1138
+    }
+   }
+  },
+  {
+   "key": "aggregation-08",
+   "category": "AGGREGATION",
+   "input": {
+    "question": "What is the median salary?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT MEDIAN(salary) AS median_salary FROM employees",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary) AS median_salary FROM employees",
+    "rows": [
+     [
+      72950.0
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 72,950."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1139,
+     "guard_ms": 4,
+     "exec_ms": 19,
+     "narrative_ms": 0,
+     "total_ms": 1176
+    }
+   }
+  },
+  {
+   "key": "aggregation-09",
+   "category": "AGGREGATION",
+   "input": {
+    "question": "How many employees do we have?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT COUNT(*) AS employees FROM employees",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT COUNT(*) AS employee_count FROM employees",
+    "rows": [
+     [
+      320
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 320."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": "TEMPLATE",
+    "timings": {
+     "llm_ms": 1041,
+     "guard_ms": 2,
+     "exec_ms": 15,
+     "narrative_ms": 0,
+     "total_ms": 1070
+    }
+   }
+  },
+  {
+   "key": "aggregation-10",
+   "category": "AGGREGATION",
+   "input": {
+    "question": "What is the total amount of all expenses?",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT SUM(amount) AS total FROM expenses_2025",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT SUM(amount) AS total_amount FROM expenses_2025",
+    "rows": [
+     [
+      "456999.44"
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 456,999.44."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1072,
+     "guard_ms": 3,
+     "exec_ms": 29,
+     "narrative_ms": 0,
+     "total_ms": 1119
+    }
+   }
+  },
+  {
+   "key": "group_rank-01",
+   "category": "GROUP_RANK",
+   "input": {
+    "question": "Total revenue by region",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT region, SUM(revenue) AS r FROM sales GROUP BY region",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT region, SUM(revenue) AS total_revenue FROM sales GROUP BY region ORDER BY total_revenue DESC",
+    "rows": [
+     [
+      "North",
+      "23349226.93"
+     ],
+     [
+      "South",
+      "20957788.79"
+     ],
+     [
+      "East",
+      "17972452.60"
+     ],
+     [
+      "West",
+      "15628892.78"
+     ]
+    ],
+    "chart": "bar",
+    "says": "North is highest at 23,349,226.93; West is lowest at 15,628,892.78 (4 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1190,
+     "guard_ms": 3,
+     "exec_ms": 436,
+     "narrative_ms": 0,
+     "total_ms": 1646
+    }
+   }
+  },
+  {
+   "key": "group_rank-02",
+   "category": "GROUP_RANK",
+   "input": {
+    "question": "Top 5 products by revenue",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT product, SUM(revenue) AS r FROM sales GROUP BY product ORDER BY r DESC LIMIT 5",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT product, SUM(revenue) AS total_revenue FROM sales GROUP BY product ORDER BY total_revenue DESC LIMIT 5",
+    "rows": [
+     [
+      "Server Prime",
+      "2011282.26"
+     ],
+     [
+      "Printer Core",
+      "1860160.69"
+     ],
+     [
+      "Laptop Core",
+      "1766707.86"
+     ],
+     [
+      "Tablet Plus",
+      "1714797.47"
+     ],
+     [
+      "Server Zen",
+      "1677459.61"
+     ]
+    ],
+    "chart": "bar",
+    "says": "Server Prime is highest at 2,011,282.26; Server Zen is lowest at 1,677,459.61 (5 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1174,
+     "guard_ms": 3,
+     "exec_ms": 15,
+     "narrative_ms": 0,
+     "total_ms": 1204
+    }
+   }
+  },
+  {
+   "key": "group_rank-03",
+   "category": "GROUP_RANK",
+   "input": {
+    "question": "Which salesperson sold the most by revenue?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT salesperson, SUM(revenue) AS r FROM sales WHERE salesperson IS NOT NULL GROUP BY salesperson ORDER BY r DESC LIMIT 1",
+    "charts": null
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT salesperson, SUM(revenue) AS total_revenue FROM sales GROUP BY salesperson ORDER BY total_revenue DESC LIMIT 1",
+    "rows": [
+     [
+      "Quinn Dufour",
+      "2120699.60"
+     ]
+    ],
+    "chart": "kpi",
+    "says": "Quinn Dufour: total revenue is 2,120,699.60."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": "TEMPLATE",
+    "timings": {
+     "llm_ms": 1216,
+     "guard_ms": 4,
+     "exec_ms": 25,
+     "narrative_ms": 0,
+     "total_ms": 1258
+    }
+   }
+  },
+  {
+   "key": "group_rank-04",
+   "category": "GROUP_RANK",
+   "input": {
+    "question": "Number of orders per product category, most orders first",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT product_category, COUNT(*) AS n FROM sales GROUP BY product_category ORDER BY n DESC",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT product_category, COUNT(*) AS order_count FROM sales GROUP BY product_category ORDER BY order_count DESC",
+    "rows": [
+     [
+      "Services",
+      13062
+     ],
+     [
+      "Accessories",
+      12960
+     ],
+     [
+      "Software",
+      12905
+     ],
+     [
+      "Hardware",
+      12831
+     ]
+    ],
+    "chart": "bar",
+    "says": "Services is highest at 13,062; Hardware is lowest at 12,831 (4 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1128,
+     "guard_ms": 3,
+     "exec_ms": 19,
+     "narrative_ms": 0,
+     "total_ms": 1163
+    }
+   }
+  },
+  {
+   "key": "group_rank-05",
+   "category": "GROUP_RANK",
+   "input": {
+    "question": "Total quantity by region and product category",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT region, product_category, SUM(quantity) AS q FROM sales GROUP BY ALL",
+    "charts": [
+     "grouped_bar",
+     "stacked_bar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT region, product_category, SUM(quantity) AS total_quantity FROM sales GROUP BY region, product_category ORDER BY region, product_category",
+    "rows": [
+     [
+      "East",
+      "Accessories",
+      "19511"
+     ],
+     [
+      "East",
+      "Hardware",
+      "19049"
+     ],
+     [
+      "East",
+      "Services",
+      "19241"
+     ],
+     [
+      "East",
+      "Software",
+      "19009"
+     ],
+     [
+      "North",
+      "Accessories",
+      "25421"
+     ]
+    ],
+    "chart": "grouped_bar",
+    "says": "North / Services is highest at 25,544; West / Software is lowest at 16,390 (16 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1237,
+     "guard_ms": 3,
+     "exec_ms": 23,
+     "narrative_ms": 0,
+     "total_ms": 1278
+    }
+   }
+  },
+  {
+   "key": "group_rank-06",
+   "category": "GROUP_RANK",
+   "input": {
+    "question": "Which 3 products sold the fewest units?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT product, SUM(quantity) AS q FROM sales GROUP BY product ORDER BY q LIMIT 3",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT product, SUM(quantity) AS total_quantity FROM sales GROUP BY product ORDER BY total_quantity ASC LIMIT 3",
+    "rows": [
+     [
+      "Tablet Prime",
+      "785"
+     ],
+     [
+      "Support Plan Nova",
+      "829"
+     ],
+     [
+      "CRM Lite",
+      "839"
+     ]
+    ],
+    "chart": "bar",
+    "says": "CRM Lite is highest at 839; Tablet Prime is lowest at 785 (3 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1189,
+     "guard_ms": 4,
+     "exec_ms": 22,
+     "narrative_ms": 0,
+     "total_ms": 1234
+    }
+   }
+  },
+  {
+   "key": "group_rank-07",
+   "category": "GROUP_RANK",
+   "input": {
+    "question": "Average revenue per order for each region",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT region, AVG(revenue) AS r FROM sales GROUP BY region",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT region, AVG(revenue) AS avg_revenue FROM sales GROUP BY region ORDER BY avg_revenue DESC",
+    "rows": [
+     [
+      "East",
+      1520.640714104408
+     ],
+     [
+      "South",
+      1514.9478668497904
+     ],
+     [
+      "West",
+      1497.8812325091048
+     ],
+     [
+      "North",
+      1489.9640692999808
+     ]
+    ],
+    "chart": "bar",
+    "says": "East is highest at 1,520.64; North is lowest at 1,489.96 (4 groups). The top three by avg revenue: East (1,520.64), South (1,514.95), West (1,497.88). East: avg revenue is 1,520.64."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": "LLM_VERIFIED",
+    "timings": {
+     "llm_ms": 1101,
+     "guard_ms": 2,
+     "exec_ms": 19,
+     "narrative_ms": 668,
+     "total_ms": 1806
+    }
+   }
+  },
+  {
+   "key": "group_rank-08",
+   "category": "GROUP_RANK",
+   "input": {
+    "question": "How many employees have each job title?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT job_title, COUNT(*) AS n FROM employees GROUP BY job_title",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT job_title, COUNT(*) AS employee_count FROM employees GROUP BY job_title ORDER BY employee_count DESC",
+    "rows": [
+     [
+      "Specialist",
+      95
+     ],
+     [
+      "Associate",
+      94
+     ],
+     [
+      "Senior Specialist",
+      65
+     ],
+     [
+      "Lead",
+      36
+     ],
+     [
+      "Manager",
+      30
+     ]
+    ],
+    "chart": "bar",
+    "says": "Specialist is highest at 95; Manager is lowest at 30 (5 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1151,
+     "guard_ms": 4,
+     "exec_ms": 20,
+     "narrative_ms": 0,
+     "total_ms": 1190
+    }
+   }
+  },
+  {
+   "key": "group_rank-09",
+   "category": "GROUP_RANK",
+   "input": {
+    "question": "Average salary by job title, highest first",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT job_title, AVG(salary) AS s FROM employees GROUP BY job_title ORDER BY s DESC",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT job_title, AVG(salary) AS avg_salary FROM employees GROUP BY job_title ORDER BY avg_salary DESC",
+    "rows": [
+     [
+      "Manager",
+      90836.66666666667
+     ],
+     [
+      "Lead",
+      81588.88888888889
+     ],
+     [
+      "Senior Specialist",
+      77152.30769230769
+     ],
+     [
+      "Specialist",
+      69511.57894736843
+     ],
+     [
+      "Associate",
+      64786.17021276596
+     ]
+    ],
+    "chart": "bar",
+    "says": "Manager is highest at 90,836.67; Associate is lowest at 64,786.17 (5 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1197,
+     "guard_ms": 3,
+     "exec_ms": 22,
+     "narrative_ms": 0,
+     "total_ms": 1235
+    }
+   }
+  },
+  {
+   "key": "group_rank-10",
+   "category": "GROUP_RANK",
+   "input": {
+    "question": "Total expenses by category",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT category, SUM(amount) AS total FROM expenses_2025 GROUP BY category",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT category, SUM(amount) AS total_expenses FROM expenses_2025 GROUP BY category ORDER BY total_expenses DESC",
+    "rows": [
+     [
+      "Travel",
+      "155960.98"
+     ],
+     [
+      "Training",
+      "138843.26"
+     ],
+     [
+      "Software",
+      "96144.10"
+     ],
+     [
+      "Office",
+      "41549.85"
+     ],
+     [
+      "Meals",
+      "24501.25"
+     ]
+    ],
+    "chart": "bar",
+    "says": "Travel is highest at 155,960.98; Meals is lowest at 24,501.25 (5 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1280,
+     "guard_ms": 4,
+     "exec_ms": 17,
+     "narrative_ms": 0,
+     "total_ms": 1315
+    }
+   }
+  },
+  {
+   "key": "group_rank-11",
+   "category": "GROUP_RANK",
+   "input": {
+    "question": "Who approved the largest total amount?",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT approved_by, SUM(amount) AS total FROM expenses_2025 WHERE approved_by IS NOT NULL GROUP BY approved_by ORDER BY total DESC LIMIT 1",
+    "charts": null
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT approved_by, SUM(amount) AS total_amount FROM expenses_2025 GROUP BY approved_by ORDER BY total_amount DESC LIMIT 1",
+    "rows": [
+     [
+      "Hugo",
+      "67231.31"
+     ]
+    ],
+    "chart": "kpi",
+    "says": "Hugo: total amount is 67,231.31."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": "TEMPLATE",
+    "timings": {
+     "llm_ms": 1248,
+     "guard_ms": 3,
+     "exec_ms": 23,
+     "narrative_ms": 0,
+     "total_ms": 1287
+    }
+   }
+  },
+  {
+   "key": "filter-01",
+   "category": "FILTER",
+   "input": {
+    "question": "What was the total revenue in the North region?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT SUM(revenue) AS r FROM sales WHERE region = 'North'",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT SUM(revenue) AS total_revenue FROM sales WHERE region = 'North'",
+    "rows": [
+     [
+      "23349226.93"
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 23,349,226.93."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1162,
+     "guard_ms": 3,
+     "exec_ms": 21,
+     "narrative_ms": 0,
+     "total_ms": 1202
+    }
+   }
+  },
+  {
+   "key": "filter-02",
+   "category": "FILTER",
+   "input": {
+    "question": "How many orders in the North region had a revenue above 1,000?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT COUNT(*) AS n FROM sales WHERE region = 'North' AND revenue > 1000",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT COUNT(*) AS order_count FROM sales WHERE region = 'North' AND revenue > 1000",
+    "rows": [
+     [
+      5665
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 5,665."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1189,
+     "guard_ms": 2,
+     "exec_ms": 21,
+     "narrative_ms": 0,
+     "total_ms": 1227
+    }
+   }
+  },
+  {
+   "key": "filter-03",
+   "category": "FILTER",
+   "input": {
+    "question": "How many orders had no discount?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT COUNT(*) AS n FROM sales WHERE discount = 0",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT COUNT(*) AS order_count FROM sales WHERE discount = 0",
+    "rows": [
+     [
+      22296
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 22,296."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1058,
+     "guard_ms": 2,
+     "exec_ms": 14,
+     "narrative_ms": 0,
+     "total_ms": 1084
+    }
+   }
+  },
+  {
+   "key": "filter-04",
+   "category": "FILTER",
+   "input": {
+    "question": "Revenue of hardware and software by region",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT region, SUM(revenue) AS r FROM sales WHERE product_category IN ('Hardware', 'Software') GROUP BY region",
+    "charts": null
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT region, SUM(revenue) AS total_revenue FROM sales WHERE product_category IN ('Hardware', 'Software') GROUP BY region ORDER BY total_revenue DESC",
+    "rows": [
+     [
+      "North",
+      "17484219.04"
+     ],
+     [
+      "South",
+      "15851966.62"
+     ],
+     [
+      "East",
+      "13614115.09"
+     ],
+     [
+      "West",
+      "11736970.42"
+     ]
+    ],
+    "chart": "bar",
+    "says": "North is highest at 17,484,219.04; West is lowest at 11,736,970.42 (4 groups). Total revenue adds up to 58,687,271.17 over all 4 rows of the result."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": "LLM_VERIFIED",
+    "timings": {
+     "llm_ms": 1197,
+     "guard_ms": 3,
+     "exec_ms": 16,
+     "narrative_ms": 587,
+     "total_ms": 1815
+    }
+   }
+  },
+  {
+   "key": "filter-05",
+   "category": "FILTER",
+   "input": {
+    "question": "How many orders have no salesperson?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT COUNT(*) AS n FROM sales WHERE salesperson IS NULL",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT COUNT(*) AS order_count FROM sales WHERE salesperson IS NULL",
+    "rows": [
+     [
+      459
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 459."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1075,
+     "guard_ms": 3,
+     "exec_ms": 17,
+     "narrative_ms": 0,
+     "total_ms": 1108
+    }
+   }
+  },
+  {
+   "key": "filter-06",
+   "category": "FILTER",
+   "input": {
+    "question": "Total units of laptops sold (product names that start with Laptop)",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT SUM(quantity) AS q FROM sales WHERE product LIKE 'Laptop%'",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT SUM(quantity) AS total_units_sold FROM sales WHERE product LIKE 'Laptop%'",
+    "rows": [
+     [
+      "14236"
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 14,236."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1140,
+     "guard_ms": 2,
+     "exec_ms": 22,
+     "narrative_ms": 0,
+     "total_ms": 1176
+    }
+   }
+  },
+  {
+   "key": "filter-07",
+   "category": "FILTER",
+   "input": {
+    "question": "Which regions had more than 12 million in hardware revenue?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT region, SUM(revenue) AS r FROM sales WHERE product_category = 'Hardware' GROUP BY region HAVING SUM(revenue) > 12000000",
+    "charts": null
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT region, SUM(revenue) AS total_revenue FROM sales WHERE product_category = 'Hardware' GROUP BY region HAVING total_revenue > 12000000",
+    "rows": [
+     [
+      "South",
+      "13684927.28"
+     ],
+     [
+      "North",
+      "15142850.12"
+     ]
+    ],
+    "chart": "bar",
+    "says": "North is highest at 15,142,850.12; South is lowest at 13,684,927.28 (2 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1344,
+     "guard_ms": 13,
+     "exec_ms": 18,
+     "narrative_ms": 0,
+     "total_ms": 1388
+    }
+   }
+  },
+  {
+   "key": "filter-08",
+   "category": "FILTER",
+   "input": {
+    "question": "List the names and salaries of employees who earn more than 120,000",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT full_name, salary FROM employees WHERE salary > 120000",
+    "charts": null
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT full_name, salary FROM employees WHERE salary > 120000",
+    "rows": [
+     [
+      "Kiri Petrov",
+      124900
+     ],
+     [
+      "Farid Eriksen",
+      121500
+     ],
+     [
+      "Tara Kaur",
+      126100
+     ],
+     [
+      "Kiri Eriksen",
+      123100
+     ],
+     [
+      "Amara Eriksen",
+      131800
+     ]
+    ],
+    "chart": "bar",
+    "says": "Amara Eriksen is highest at 131,800; Farid Eriksen is lowest at 121,500 (6 groups). The top three by salary: Amara Eriksen (131,800), Ben Dufour (126,500), Tara Kaur (126,100). Salary adds up to 753,900 over all 6 rows of the result."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": "LLM_VERIFIED",
+    "timings": {
+     "llm_ms": 1209,
+     "guard_ms": 2,
+     "exec_ms": 20,
+     "narrative_ms": 692,
+     "total_ms": 1939
+    }
+   }
+  },
+  {
+   "key": "filter-09",
+   "category": "FILTER",
+   "input": {
+    "question": "How many active employees work fewer than 40 hours a week?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT COUNT(*) AS n FROM employees WHERE is_active AND weekly_hours < 40",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT COUNT(*) AS active_employees_less_than_40_hours FROM employees WHERE is_active = TRUE AND weekly_hours < 40",
+    "rows": [
+     [
+      146
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 146."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1299,
+     "guard_ms": 3,
+     "exec_ms": 14,
+     "narrative_ms": 0,
+     "total_ms": 1329
+    }
+   }
+  },
+  {
+   "key": "filter-10",
+   "category": "FILTER",
+   "input": {
+    "question": "How many senior specialists are not active?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT COUNT(*) AS n FROM employees WHERE job_title = 'Senior Specialist' AND NOT is_active",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT COUNT(*) AS inactive_senior_specialists FROM employees WHERE job_title = 'Senior Specialist' AND is_active = FALSE",
+    "rows": [
+     [
+      5
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 5."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1276,
+     "guard_ms": 3,
+     "exec_ms": 19,
+     "narrative_ms": 0,
+     "total_ms": 1309
+    }
+   }
+  },
+  {
+   "key": "filter-11",
+   "category": "FILTER",
+   "input": {
+    "question": "How many expenses above 500 were for travel?",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT COUNT(*) AS n FROM expenses_2025 WHERE category = 'Travel' AND amount > 500",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT COUNT(*) AS travel_expenses_above_500 FROM expenses_2025 WHERE category = 'Travel' AND amount > 500",
+    "rows": [
+     [
+      160
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 160."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1391,
+     "guard_ms": 3,
+     "exec_ms": 15,
+     "narrative_ms": 0,
+     "total_ms": 1425
+    }
+   }
+  },
+  {
+   "key": "time-01",
+   "category": "TIME",
+   "input": {
+    "question": "What was the total revenue by region last quarter?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT region, SUM(revenue) AS r FROM sales WHERE order_date BETWEEN DATE '2025-07-01' AND DATE '2025-09-30' GROUP BY region",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT region, SUM(revenue) AS total_revenue FROM sales WHERE order_date BETWEEN DATE '2025-07-01' AND DATE '2025-09-30' GROUP BY region ORDER BY total_revenue DESC",
+    "rows": [
+     [
+      "North",
+      "7397934.69"
+     ],
+     [
+      "South",
+      "6848028.42"
+     ],
+     [
+      "East",
+      "5727116.18"
+     ],
+     [
+      "West",
+      "4766650.23"
+     ]
+    ],
+    "chart": "bar",
+    "says": "North is highest at 7,397,934.69; West is lowest at 4,766,650.23 (4 groups). Total revenue adds up to 24,739,729.52 over all 4 rows of the result."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": "LLM_VERIFIED",
+    "timings": {
+     "llm_ms": 1814,
+     "guard_ms": 3,
+     "exec_ms": 19,
+     "narrative_ms": 619,
+     "total_ms": 2468
+    }
+   }
+  },
+  {
+   "key": "time-02",
+   "category": "TIME",
+   "input": {
+    "question": "Show monthly revenue as a trend",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT date_trunc('month', order_date) AS month, SUM(revenue) AS r FROM sales GROUP BY 1 ORDER BY 1",
+    "charts": [
+     "line",
+     "area"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT date_trunc('month', order_date) AS month, SUM(revenue) AS total_revenue FROM sales GROUP BY month ORDER BY month",
+    "rows": [
+     [
+      "2025-01-01",
+      "7391272.91"
+     ],
+     [
+      "2025-02-01",
+      "6642670.34"
+     ],
+     [
+      "2025-03-01",
+      "7409563.62"
+     ],
+     [
+      "2025-04-01",
+      "7777309.86"
+     ],
+     [
+      "2025-05-01",
+      "7529631.30"
+     ]
+    ],
+    "chart": "line",
+    "says": "From 2025-01 to 2025-10, total revenue went from 7,391,272.91 to 8,819,973.74 (+19.3%)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1284,
+     "guard_ms": 3,
+     "exec_ms": 22,
+     "narrative_ms": 0,
+     "total_ms": 1328
+    }
+   }
+  },
+  {
+   "key": "time-03",
+   "category": "TIME",
+   "input": {
+    "question": "Total revenue in March 2025",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT SUM(revenue) AS r FROM sales WHERE order_date BETWEEN DATE '2025-03-01' AND DATE '2025-03-31'",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT SUM(revenue) AS total_revenue FROM sales WHERE order_date BETWEEN DATE '2025-03-01' AND DATE '2025-03-31'",
+    "rows": [
+     [
+      "7409563.62"
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 7,409,563.62."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1372,
+     "guard_ms": 3,
+     "exec_ms": 16,
+     "narrative_ms": 0,
+     "total_ms": 1404
+    }
+   }
+  },
+  {
+   "key": "time-04",
+   "category": "TIME",
+   "input": {
+    "question": "Number of orders per quarter",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT date_trunc('quarter', order_date) AS quarter, COUNT(*) AS n FROM sales GROUP BY 1",
+    "charts": [
+     "bar",
+     "line",
+     "area",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT date_trunc('quarter', order_date) AS quarter, COUNT(*) AS order_count FROM sales GROUP BY quarter ORDER BY quarter",
+    "rows": [
+     [
+      "2025-01-01",
+      14516
+     ],
+     [
+      "2025-04-01",
+      15340
+     ],
+     [
+      "2025-07-01",
+      16238
+     ],
+     [
+      "2025-10-01",
+      5664
+     ]
+    ],
+    "chart": "line",
+    "says": "From 2025 Q1 to 2025 Q4, order count went from 14,516 to 5,664 (-61.0%)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1210,
+     "guard_ms": 4,
+     "exec_ms": 22,
+     "narrative_ms": 0,
+     "total_ms": 1247
+    }
+   }
+  },
+  {
+   "key": "time-05",
+   "category": "TIME",
+   "input": {
+    "question": "Which month had the highest revenue?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT date_trunc('month', order_date) AS month, SUM(revenue) AS r FROM sales GROUP BY 1 ORDER BY r DESC LIMIT 1",
+    "charts": null
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT date_trunc('month', order_date) AS month, SUM(revenue) AS total_revenue FROM sales GROUP BY month ORDER BY total_revenue DESC LIMIT 1",
+    "rows": [
+     [
+      "2025-10-01",
+      "8819973.74"
+     ]
+    ],
+    "chart": "kpi",
+    "says": "2025-10: total revenue is 8,819,973.74."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": "TEMPLATE",
+    "timings": {
+     "llm_ms": 1295,
+     "guard_ms": 3,
+     "exec_ms": 19,
+     "narrative_ms": 0,
+     "total_ms": 1329
+    }
+   }
+  },
+  {
+   "key": "time-06",
+   "category": "TIME",
+   "input": {
+    "question": "How many orders were placed in the last 30 days?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT COUNT(*) AS n FROM sales WHERE order_date BETWEEN DATE '2025-10-02' AND DATE '2025-10-31'",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT COUNT(*) AS order_count FROM sales WHERE order_date BETWEEN DATE '2025-10-02' AND DATE '2025-10-31'",
+    "rows": [
+     [
+      5431
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 5,431."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1366,
+     "guard_ms": 3,
+     "exec_ms": 20,
+     "narrative_ms": 0,
+     "total_ms": 1405
+    }
+   }
+  },
+  {
+   "key": "time-07",
+   "category": "TIME",
+   "input": {
+    "question": "Average daily revenue in September 2025",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT AVG(r) AS avg_daily FROM (SELECT order_date, SUM(revenue) AS r FROM sales WHERE order_date BETWEEN DATE '2025-09-01' AND DATE '2025-09-30' GROUP BY 1)",
+    "charts": [
+     "kpi"
+    ],
+    "rows": [
+     [
+      267327.45366666664
+     ]
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT AVG(revenue) AS avg_daily_revenue FROM sales WHERE order_date BETWEEN DATE '2025-09-01' AND DATE '2025-09-30'",
+    "rows": [
+     [
+      1492.6155983621813
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 1,492.62."
+   },
+   "outcome": "WRONG_RESULT",
+   "detail": {
+    "reason": "no column has the values of “avg_daily”",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1393,
+     "guard_ms": 2,
+     "exec_ms": 15,
+     "narrative_ms": 0,
+     "total_ms": 1424
+    }
+   }
+  },
+  {
+   "key": "time-08",
+   "category": "TIME",
+   "input": {
+    "question": "Revenue in the third quarter compared with the second quarter of 2025",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT date_trunc('quarter', order_date) AS q, SUM(revenue) AS r FROM sales WHERE order_date BETWEEN DATE '2025-04-01' AND DATE '2025-09-30' GROUP BY 1",
+    "charts": null
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT SUM(CASE WHEN order_date BETWEEN DATE '2025-07-01' AND DATE '2025-09-30' THEN revenue ELSE 0 END) AS q3_revenue, SUM(CASE WHEN order_date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30' THEN revenue ELSE 0 END) AS q2_revenue FROM sales",
+    "rows": [
+     [
+      "24739729.52",
+      "22905150.97"
+     ]
+    ],
+    "chart": "bar",
+    "says": "Q3 revenue is 24,739,729.52; Q2 revenue is 22,905,150.97."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 2573,
+     "guard_ms": 3,
+     "exec_ms": 15,
+     "narrative_ms": 0,
+     "total_ms": 2602
+    }
+   }
+  },
+  {
+   "key": "time-09",
+   "category": "TIME",
+   "input": {
+    "question": "How many people were hired in each year?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT year(hire_date) AS y, COUNT(*) AS n FROM employees GROUP BY 1",
+    "charts": [
+     "bar",
+     "line",
+     "area",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT EXTRACT(YEAR FROM hire_date) AS hire_year, COUNT(*) AS employee_count FROM employees GROUP BY hire_year ORDER BY hire_year",
+    "rows": [
+     [
+      2016,
+      35
+     ],
+     [
+      2017,
+      39
+     ],
+     [
+      2018,
+      33
+     ],
+     [
+      2019,
+      31
+     ],
+     [
+      2020,
+      35
+     ]
+    ],
+    "chart": "bar",
+    "says": "2017 is highest at 39; 2025 is lowest at 17 (10 groups). Employee count adds up to 320 over all 10 rows of the result."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": "LLM_VERIFIED",
+    "timings": {
+     "llm_ms": 1185,
+     "guard_ms": 3,
+     "exec_ms": 15,
+     "narrative_ms": 585,
+     "total_ms": 1801
+    }
+   }
+  },
+  {
+   "key": "time-10",
+   "category": "TIME",
+   "input": {
+    "question": "Who are the 5 most recently hired employees?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT full_name, hire_date FROM employees ORDER BY hire_date DESC LIMIT 5",
+    "charts": null
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT employee_id, full_name, hire_date FROM employees ORDER BY hire_date DESC LIMIT 5",
+    "rows": [
+     [
+      "E0182",
+      "Liam Eriksen",
+      "2025-07-26"
+     ],
+     [
+      "E0259",
+      "Grace Dufour",
+      "2025-07-15"
+     ],
+     [
+      "E0055",
+      "Liam Haddad",
+      "2025-07-04"
+     ],
+     [
+      "E0180",
+      "Nikhil Costa",
+      "2025-05-24"
+     ],
+     [
+      "E0306",
+      "Sven Kaur",
+      "2025-05-18"
+     ]
+    ],
+    "chart": "none",
+    "says": "The result has 5 rows."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1232,
+     "guard_ms": 3,
+     "exec_ms": 21,
+     "narrative_ms": 0,
+     "total_ms": 1270
+    }
+   }
+  },
+  {
+   "key": "time-11",
+   "category": "TIME",
+   "input": {
+    "question": "Total expenses per month",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT date_trunc('month', date) AS month, SUM(amount) AS total FROM expenses_2025 GROUP BY 1",
+    "charts": [
+     "line",
+     "area",
+     "bar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT date_trunc('month', date) AS month, SUM(amount) AS total_expenses FROM expenses_2025 GROUP BY month ORDER BY month",
+    "rows": [
+     [
+      "2025-01-01",
+      "49073.78"
+     ],
+     [
+      "2025-02-01",
+      "39322.83"
+     ],
+     [
+      "2025-03-01",
+      "48267.58"
+     ],
+     [
+      "2025-04-01",
+      "43894.57"
+     ],
+     [
+      "2025-05-01",
+      "48113.79"
+     ]
+    ],
+    "chart": "line",
+    "says": "From 2025-01 to 2025-10, total expenses went from 49,073.78 to 46,653 (-4.9%)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1346,
+     "guard_ms": 4,
+     "exec_ms": 23,
+     "narrative_ms": 0,
+     "total_ms": 1390
+    }
+   }
+  },
+  {
+   "key": "time-12",
+   "category": "TIME",
+   "input": {
+    "question": "Travel expenses in the first half of 2025",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT SUM(amount) AS total FROM expenses_2025 WHERE category = 'Travel' AND date BETWEEN DATE '2025-01-01' AND DATE '2025-06-30'",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT SUM(amount) AS total_travel_expenses FROM expenses_2025 WHERE category = 'Travel' AND date BETWEEN DATE '2025-01-01' AND DATE '2025-06-30'",
+    "rows": [
+     [
+      "97484.72"
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 97,484.72."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1738,
+     "guard_ms": 4,
+     "exec_ms": 20,
+     "narrative_ms": 0,
+     "total_ms": 1781
+    }
+   }
+  },
+  {
+   "key": "ratio-01",
+   "category": "RATIO",
+   "input": {
+    "question": "Average discount rate by product category",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT product_category, AVG(discount) AS d FROM sales GROUP BY 1",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT product_category, AVG(discount) AS avg_discount_rate FROM sales GROUP BY product_category ORDER BY avg_discount_rate DESC",
+    "rows": [
+     [
+      "Hardware",
+      0.0718182526693165
+     ],
+     [
+      "Software",
+      0.07167764432390546
+     ],
+     [
+      "Services",
+      0.07160848262134435
+     ],
+     [
+      "Accessories",
+      0.06965277777777777
+     ]
+    ],
+    "chart": "bar",
+    "says": "Hardware is highest at 0.0718183; Accessories is lowest at 0.0696528 (4 groups). The top three by avg discount rate: Hardware (0.07), Software (0.07), Services (0.07)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": "LLM_VERIFIED",
+    "timings": {
+     "llm_ms": 1245,
+     "guard_ms": 4,
+     "exec_ms": 15,
+     "narrative_ms": 594,
+     "total_ms": 1873
+    }
+   }
+  },
+  {
+   "key": "ratio-02",
+   "category": "RATIO",
+   "input": {
+    "question": "What percentage of total revenue does each region contribute?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT region, 100.0 * SUM(revenue) / SUM(SUM(revenue)) OVER () AS pct FROM sales GROUP BY region",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT region, SUM(revenue) AS region_revenue, (100.0 * SUM(revenue) / SUM(SUM(revenue)) OVER ()) AS revenue_percentage FROM sales GROUP BY region",
+    "rows": [
+     [
+      "South",
+      "20957788.79",
+      26.900564322100728
+     ],
+     [
+      "East",
+      "17972452.60",
+      23.068708346888844
+     ],
+     [
+      "North",
+      "23349226.93",
+      29.9701169429426
+     ],
+     [
+      "West",
+      "15628892.78",
+      20.060610388067836
+     ]
+    ],
+    "chart": "bar",
+    "says": "Region revenue: North is highest at 23,349,226.93; West is lowest at 15,628,892.78 (4 rows)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1423,
+     "guard_ms": 8,
+     "exec_ms": 19,
+     "narrative_ms": 0,
+     "total_ms": 1461
+    }
+   }
+  },
+  {
+   "key": "ratio-03",
+   "category": "RATIO",
+   "input": {
+    "question": "Revenue per unit sold by product category",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT product_category, SUM(revenue) / SUM(quantity) AS r FROM sales GROUP BY 1",
+    "charts": [
+     "bar",
+     "hbar"
+    ],
+    "rows": [
+     [
+      "Hardware",
+      609.2575148106397
+     ],
+     [
+      "Software",
+      94.42716540903102
+     ],
+     [
+      "Services",
+      202.07726327563876
+     ],
+     [
+      "Accessories",
+      24.357745805627204
+     ]
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT product_category, AVG(revenue / quantity) AS avg_revenue_per_unit FROM sales GROUP BY product_category ORDER BY avg_revenue_per_unit DESC",
+    "rows": [
+     [
+      "Hardware",
+      607.5543076585342
+     ],
+     [
+      "Services",
+      202.02902275394905
+     ],
+     [
+      "Software",
+      94.0718336510047
+     ],
+     [
+      "Accessories",
+      24.35647035469893
+     ]
+    ],
+    "chart": "bar",
+    "says": "Hardware is highest at 607.55; Accessories is lowest at 24.36 (4 groups)."
+   },
+   "outcome": "WRONG_RESULT",
+   "detail": {
+    "reason": "no column has the values of “r”",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1298,
+     "guard_ms": 3,
+     "exec_ms": 22,
+     "narrative_ms": 0,
+     "total_ms": 1337
+    }
+   }
+  },
+  {
+   "key": "ratio-04",
+   "category": "RATIO",
+   "input": {
+    "question": "What percentage of orders had a discount?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE discount > 0) / COUNT(*) AS pct FROM sales",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT 100.0 * SUM(CASE WHEN discount > 0 THEN 1 ELSE 0 END) / COUNT(*) AS discount_percentage FROM sales",
+    "rows": [
+     [
+      56.922601336991384
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 56.9%."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1291,
+     "guard_ms": 2,
+     "exec_ms": 21,
+     "narrative_ms": 0,
+     "total_ms": 1326
+    }
+   }
+  },
+  {
+   "key": "ratio-05",
+   "category": "RATIO",
+   "input": {
+    "question": "What is the revenue growth in percent from January to September 2025?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT 100.0 * (SUM(revenue) FILTER (WHERE month(order_date) = 9) / SUM(revenue) FILTER (WHERE month(order_date) = 1) - 1) AS growth FROM sales",
+    "charts": null,
+    "rows": [
+     [
+      8.503957405626373
+     ]
+    ]
+   },
+   "actual": {
+    "status": "REFUSED",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "The query cannot be executed because it references a column 'order_date' that is not available in the provided schema. The 'order_date' column is part of the 'sales' table, and the query should includ"
+   },
+   "outcome": "WRONGLY_REFUSED",
+   "detail": {
+    "reason": "The query cannot be executed because it references a column 'order_date' that is not available in the provided schema. The 'order_date' column is part of the 'sales' table, and the query should includ",
+    "attempts": 2,
+    "proposed_sql": true,
+    "first_valid": false,
+    "guard_rejections": 1,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 3667,
+     "guard_ms": 4,
+     "exec_ms": 0,
+     "total_ms": 3683
+    }
+   }
+  },
+  {
+   "key": "ratio-06",
+   "category": "RATIO",
+   "input": {
+    "question": "What share of employees is active, in percent?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE is_active) / COUNT(*) AS pct FROM employees",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT 100.0 * SUM(CASE WHEN is_active THEN 1 ELSE 0 END) / COUNT(*) AS active_percentage FROM employees",
+    "rows": [
+     [
+      94.0625
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 94.1%."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1249,
+     "guard_ms": 4,
+     "exec_ms": 21,
+     "narrative_ms": 0,
+     "total_ms": 1284
+    }
+   }
+  },
+  {
+   "key": "ratio-07",
+   "category": "RATIO",
+   "input": {
+    "question": "What is the ratio of the highest to the lowest salary?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT 1.0 * MAX(salary) / MIN(salary) AS ratio FROM employees",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT MAX(salary) / MIN(salary) AS salary_ratio FROM employees",
+    "rows": [
+     [
+      3.9698795180722892
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 3.97."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1125,
+     "guard_ms": 3,
+     "exec_ms": 17,
+     "narrative_ms": 0,
+     "total_ms": 1158
+    }
+   }
+  },
+  {
+   "key": "ratio-08",
+   "category": "RATIO",
+   "input": {
+    "question": "Average expense amount per approver",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT approved_by, AVG(amount) AS a FROM expenses_2025 WHERE approved_by IS NOT NULL GROUP BY 1",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT approved_by, AVG(amount) AS avg_amount FROM expenses_2025 GROUP BY approved_by ORDER BY avg_amount DESC",
+    "rows": [
+     [
+      "Hugo",
+      324.78893719806763
+     ],
+     [
+      "Dev",
+      320.6587362637363
+     ],
+     [
+      "Grace",
+      309.0556976744186
+     ],
+     [
+      "Amara",
+      308.3483139534884
+     ],
+     [
+      "Carla",
+      307.75905555555556
+     ]
+    ],
+    "chart": "bar",
+    "says": "Hugo is highest at 324.79; (empty) is lowest at 214.58 (9 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1257,
+     "guard_ms": 3,
+     "exec_ms": 15,
+     "narrative_ms": 0,
+     "total_ms": 1288
+    }
+   }
+  },
+  {
+   "key": "ratio-09",
+   "category": "RATIO",
+   "input": {
+    "question": "How much tax is included per category, if tax is amount times tax rate?",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT category, SUM(amount * tax_rate) AS tax FROM expenses_2025 GROUP BY 1",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT category, SUM(amount * tax_rate) AS total_tax FROM expenses_2025 GROUP BY category ORDER BY total_tax DESC",
+    "rows": [
+     [
+      "Travel",
+      "22866.224"
+     ],
+     [
+      "Training",
+      "18850.0937"
+     ],
+     [
+      "Software",
+      "13724.82"
+     ],
+     [
+      "Office",
+      "6138.1549"
+     ],
+     [
+      "Meals",
+      "3464.7168"
+     ]
+    ],
+    "chart": "bar",
+    "says": "Travel is highest at 22,866.22; Meals is lowest at 3,464.72 (5 groups). The top three by total tax: Travel (22,866.22), Training (18,850.09), Software (13,724.82). Total tax adds up to 65,044.01 over all 5 rows of the result."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": "LLM_VERIFIED",
+    "timings": {
+     "llm_ms": 1150,
+     "guard_ms": 5,
+     "exec_ms": 18,
+     "narrative_ms": 588,
+     "total_ms": 1776
+    }
+   }
+  },
+  {
+   "key": "join-01",
+   "category": "JOIN",
+   "input": {
+    "question": "Headcount by department name",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT d.department_name, COUNT(*) AS n FROM employees e JOIN departments d USING (department_id) GROUP BY 1",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT department_name, COUNT(employee_id) AS headcount FROM employees JOIN departments ON employees.department_id = departments.department_id GROUP BY department_name ORDER BY headcount DESC",
+    "rows": [
+     [
+      "Legal",
+      51
+     ],
+     [
+      "Finance",
+      45
+     ],
+     [
+      "Engineering",
+      44
+     ],
+     [
+      "Support",
+      42
+     ],
+     [
+      "Research",
+      38
+     ]
+    ],
+    "chart": "bar",
+    "says": "Legal is highest at 51; Operations is lowest at 31 (8 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1235,
+     "guard_ms": 3,
+     "exec_ms": 16,
+     "narrative_ms": 0,
+     "total_ms": 1271
+    }
+   }
+  },
+  {
+   "key": "join-02",
+   "category": "JOIN",
+   "input": {
+    "question": "Average salary by department name",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT d.department_name, AVG(e.salary) AS s FROM employees e JOIN departments d USING (department_id) GROUP BY 1",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT d.department_name, AVG(e.salary) AS average_salary FROM employees e JOIN departments d ON e.department_id = d.department_id GROUP BY d.department_name ORDER BY average_salary DESC",
+    "rows": [
+     [
+      "Research",
+      100489.47368421052
+     ],
+     [
+      "Engineering",
+      95675.0
+     ],
+     [
+      "Legal",
+      91901.96078431372
+     ],
+     [
+      "Finance",
+      71284.44444444444
+     ],
+     [
+      "Sales",
+      61845.71428571428
+     ]
+    ],
+    "chart": "bar",
+    "says": "Research is highest at 100,489.47; Support is lowest at 40,790.48 (8 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1246,
+     "guard_ms": 3,
+     "exec_ms": 16,
+     "narrative_ms": 0,
+     "total_ms": 1277
+    }
+   }
+  },
+  {
+   "key": "join-03",
+   "category": "JOIN",
+   "input": {
+    "question": "How many employees work in Lisbon?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT COUNT(*) AS n FROM employees e JOIN departments d USING (department_id) WHERE d.location = 'Lisbon'",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT COUNT(*) AS employee_count FROM employees JOIN departments ON employees.department_id = departments.department_id WHERE departments.location = 'Lisbon'",
+    "rows": [
+     [
+      140
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 140."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1253,
+     "guard_ms": 3,
+     "exec_ms": 25,
+     "narrative_ms": 0,
+     "total_ms": 1295
+    }
+   }
+  },
+  {
+   "key": "join-04",
+   "category": "JOIN",
+   "input": {
+    "question": "Total salary per location",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT d.location, SUM(e.salary) AS s FROM employees e JOIN departments d USING (department_id) GROUP BY 1",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT d.location, SUM(e.salary) AS total_salary FROM employees e JOIN departments d ON e.department_id = d.department_id GROUP BY d.location ORDER BY total_salary DESC",
+    "rows": [
+     [
+      "Lisbon",
+      "12104500"
+     ],
+     [
+      "Madrid",
+      "4206200"
+     ],
+     [
+      "Berlin",
+      "3818600"
+     ],
+     [
+      "Porto",
+      "3241400"
+     ]
+    ],
+    "chart": "bar",
+    "says": "Lisbon is highest at 12,104,500; Porto is lowest at 3,241,400 (4 groups). Total salary adds up to 23,370,700 over all 4 rows of the result."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": "LLM_VERIFIED",
+    "timings": {
+     "llm_ms": 1273,
+     "guard_ms": 5,
+     "exec_ms": 20,
+     "narrative_ms": 610,
+     "total_ms": 1927
+    }
+   }
+  },
+  {
+   "key": "join-05",
+   "category": "JOIN",
+   "input": {
+    "question": "Which department has the highest average salary?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT d.department_name, AVG(e.salary) AS s FROM employees e JOIN departments d USING (department_id) GROUP BY 1 ORDER BY s DESC LIMIT 1",
+    "charts": null,
+    "rows": [
+     [
+      "Research",
+      100489.47368421052
+     ]
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT department_id, AVG(salary) AS avg_salary FROM employees GROUP BY department_id ORDER BY avg_salary DESC LIMIT 1",
+    "rows": [
+     [
+      "D08",
+      100489.47368421052
+     ]
+    ],
+    "chart": "kpi",
+    "says": "D08: avg salary is 100,489.47."
+   },
+   "outcome": "WRONG_RESULT",
+   "detail": {
+    "reason": "no column has the values of “department_name”",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1134,
+     "guard_ms": 4,
+     "exec_ms": 16,
+     "narrative_ms": 0,
+     "total_ms": 1165
+    }
+   }
+  },
+  {
+   "key": "join-06",
+   "category": "JOIN",
+   "input": {
+    "question": "For each department name, the total salary as a percentage of its annual budget",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT d.department_name, 100.0 * SUM(e.salary) / MAX(d.annual_budget) AS pct FROM employees e JOIN departments d USING (department_id) GROUP BY 1",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT d.department_name, (SUM(e.salary) * 100.0 / ANY_VALUE(d.annual_budget)) AS salary_percentage FROM employees e JOIN departments d ON e.department_id = d.department_id GROUP BY d.department_name",
+    "rows": [
+     [
+      "Engineering",
+      101.68357487922705
+     ],
+     [
+      "Research",
+      87.48224513172967
+     ],
+     [
+      "Finance",
+      103.31078904991948
+     ],
+     [
+      "Operations",
+      72.25531914893617
+     ],
+     [
+      "Support",
+      100.18713450292398
+     ]
+    ],
+    "chart": "bar",
+    "says": "Legal is highest at 118.4%; Operations is lowest at 72.3% (8 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 2,
+    "proposed_sql": true,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 2735,
+     "guard_ms": 8,
+     "exec_ms": 15,
+     "narrative_ms": 0,
+     "total_ms": 2786
+    }
+   }
+  },
+  {
+   "key": "join-07",
+   "category": "JOIN",
+   "input": {
+    "question": "Total expenses by vendor country",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT v.country, SUM(e.amount) AS total FROM expenses_2025 e JOIN vendors v USING (vendor_id) GROUP BY 1",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT vendors.country, SUM(expenses_2025.amount) AS total_expenses FROM expenses_2025 JOIN vendors ON expenses_2025.vendor_id = vendors.vendor_id GROUP BY vendors.country ORDER BY total_expenses DESC",
+    "rows": [
+     [
+      "Portugal",
+      "153444.30"
+     ],
+     [
+      "France",
+      "130581.33"
+     ],
+     [
+      "Spain",
+      "101002.79"
+     ],
+     [
+      "Germany",
+      "71971.02"
+     ]
+    ],
+    "chart": "bar",
+    "says": "Portugal is highest at 153,444.30; Germany is lowest at 71,971.02 (4 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1488,
+     "guard_ms": 5,
+     "exec_ms": 21,
+     "narrative_ms": 0,
+     "total_ms": 1528
+    }
+   }
+  },
+  {
+   "key": "join-08",
+   "category": "JOIN",
+   "input": {
+    "question": "Top 3 vendors by name with the highest total amount",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT v.vendor_name, SUM(e.amount) AS total FROM expenses_2025 e JOIN vendors v USING (vendor_id) GROUP BY 1 ORDER BY total DESC LIMIT 3",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT vendor_name, SUM(amount) AS total_amount FROM expenses_2025 JOIN vendors ON expenses_2025.vendor_id = vendors.vendor_id GROUP BY vendor_name ORDER BY total_amount DESC LIMIT 3",
+    "rows": [
+     [
+      "Brandt Academy 10",
+      "16553.18"
+     ],
+     [
+      "Fofana Supplies 20",
+      "15914.98"
+     ],
+     [
+      "Okafor Supplies 3",
+      "14537.29"
+     ]
+    ],
+    "chart": "bar",
+    "says": "The top three by total amount: Brandt Academy 10 (16,553.18), Fofana Supplies 20 (15,914.98), Okafor Supplies 3 (14,537.29). Brandt Academy 10 is highest at 16,553.18; Okafor Supplies 3 is lowest at 14,537.29 (3 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": "LLM_VERIFIED",
+    "timings": {
+     "llm_ms": 1360,
+     "guard_ms": 4,
+     "exec_ms": 16,
+     "narrative_ms": 555,
+     "total_ms": 1951
+    }
+   }
+  },
+  {
+   "key": "join-09",
+   "category": "JOIN",
+   "input": {
+    "question": "Compare the actual expenses of the first half of 2025 with the H1 budget for each category",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT b.category, SUM(e.amount) AS actual, MAX(b.h1_budget) AS budget FROM budgets b JOIN expenses_2025 e ON e.category = b.category AND e.date BETWEEN DATE '2025-01-01' AND DATE '2025-06-30' GROUP BY 1",
+    "charts": [
+     "grouped_bar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT expenses_2025.category, SUM(expenses_2025.amount) AS actual_expenses, budgets.h1_budget FROM expenses_2025 JOIN budgets ON expenses_2025.category = budgets.category WHERE expenses_2025.date BETWEEN DATE '2025-01-01' AND DATE '2025-06-30' GROUP BY expenses_2025.category, budgets.h1_budget ORDER BY expenses_2025.category",
+    "rows": [
+     [
+      "Meals",
+      "14119.71",
+      27000
+     ],
+     [
+      "Office",
+      "21150.76",
+      45000
+     ],
+     [
+      "Software",
+      "60502.02",
+      36000
+     ],
+     [
+      "Training",
+      "84194.90",
+      54000
+     ],
+     [
+      "Travel",
+      "97484.72",
+      18000
+     ]
+    ],
+    "chart": "bar",
+    "says": "Actual expenses: Travel is highest at 97,484.72; Meals is lowest at 14,119.71 (5 rows)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 2,
+    "proposed_sql": true,
+    "first_valid": false,
+    "guard_rejections": 1,
+    "chart_ok": false,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 3917,
+     "guard_ms": 15,
+     "exec_ms": 22,
+     "narrative_ms": 0,
+     "total_ms": 3971
+    }
+   }
+  },
+  {
+   "key": "join-10",
+   "category": "JOIN",
+   "input": {
+    "question": "How many expenses were paid to vendors in Germany?",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT COUNT(*) AS n FROM expenses_2025 e JOIN vendors v USING (vendor_id) WHERE v.country = 'Germany'",
+    "charts": [
+     "kpi"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT COUNT(*) AS expense_count FROM expenses_2025 e JOIN vendors v ON e.vendor_id = v.vendor_id WHERE v.country = 'Germany'",
+    "rows": [
+     [
+      243
+     ]
+    ],
+    "chart": "kpi",
+    "says": "The result is 243."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1265,
+     "guard_ms": 4,
+     "exec_ms": 19,
+     "narrative_ms": 0,
+     "total_ms": 1303
+    }
+   }
+  },
+  {
+   "key": "follow_up-01",
+   "category": "FOLLOW_UP",
+   "input": {
+    "question": "And by product category?",
+    "dataset": "sales",
+    "after": "Total revenue by region"
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT product_category, SUM(revenue) AS r FROM sales GROUP BY 1",
+    "charts": [
+     "bar",
+     "hbar"
+    ],
+    "rows": [
+     [
+      "Hardware",
+      "50803547.13"
+     ],
+     [
+      "Software",
+      "7883724.04"
+     ],
+     [
+      "Services",
+      "17162421.97"
+     ],
+     [
+      "Accessories",
+      "2058667.96"
+     ]
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT region, product_category, SUM(revenue) AS total_revenue FROM sales GROUP BY region, product_category ORDER BY total_revenue DESC",
+    "rows": [
+     [
+      "North",
+      "Hardware",
+      "15142850.12"
+     ],
+     [
+      "South",
+      "Hardware",
+      "13684927.28"
+     ],
+     [
+      "East",
+      "Hardware",
+      "11781005.51"
+     ],
+     [
+      "West",
+      "Hardware",
+      "10194764.22"
+     ],
+     [
+      "North",
+      "Services",
+      "5241114.53"
+     ]
+    ],
+    "chart": "grouped_bar",
+    "says": "North / Hardware is highest at 15,142,850.12; West / Accessories is lowest at 411,583.62 (16 groups)."
+   },
+   "outcome": "WRONG_RESULT",
+   "detail": {
+    "reason": "16 rows instead of 4",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": false,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1037,
+     "guard_ms": 6,
+     "exec_ms": 24,
+     "narrative_ms": 0,
+     "total_ms": 1081
+    }
+   }
+  },
+  {
+   "key": "follow_up-02",
+   "category": "FOLLOW_UP",
+   "input": {
+    "question": "Only for the West region",
+    "dataset": "sales",
+    "after": "Top 5 products by revenue"
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT product, SUM(revenue) AS r FROM sales WHERE region = 'West' GROUP BY 1 ORDER BY r DESC LIMIT 5",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT product, SUM(revenue) AS total_revenue FROM sales WHERE region = 'West' GROUP BY product ORDER BY total_revenue DESC LIMIT 5",
+    "rows": [
+     [
+      "Server Prime",
+      "456132.61"
+     ],
+     [
+      "Router Nova",
+      "421083.21"
+     ],
+     [
+      "Laptop Core",
+      "378650.74"
+     ],
+     [
+      "Router Pro",
+      "322065.45"
+     ],
+     [
+      "Printer Core",
+      "313131.86"
+     ]
+    ],
+    "chart": "bar",
+    "says": "Server Prime is highest at 456,132.61; Printer Core is lowest at 313,131.86 (5 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": "LLM_VERIFIED",
+    "timings": {
+     "llm_ms": 1050,
+     "guard_ms": 3,
+     "exec_ms": 18,
+     "narrative_ms": 532,
+     "total_ms": 1616
+    }
+   }
+  },
+  {
+   "key": "follow_up-03",
+   "category": "FOLLOW_UP",
+   "input": {
+    "question": "Now show the same per month",
+    "dataset": "sales",
+    "after": "What was the total revenue in the North region?"
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT date_trunc('month', order_date) AS month, SUM(revenue) AS r FROM sales WHERE region = 'North' GROUP BY 1",
+    "charts": [
+     "line",
+     "area",
+     "bar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT date_trunc('month', order_date) AS month, SUM(revenue) AS total_revenue FROM sales WHERE region = 'North' GROUP BY month ORDER BY month",
+    "rows": [
+     [
+      "2025-01-01",
+      "2167325.96"
+     ],
+     [
+      "2025-02-01",
+      "1941328.82"
+     ],
+     [
+      "2025-03-01",
+      "2258266.70"
+     ],
+     [
+      "2025-04-01",
+      "2228393.91"
+     ],
+     [
+      "2025-05-01",
+      "2242838.40"
+     ]
+    ],
+    "chart": "line",
+    "says": "From 2025-01 to 2025-10, total revenue went from 2,167,325.96 to 2,770,575.79 (+27.8%)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1047,
+     "guard_ms": 3,
+     "exec_ms": 14,
+     "narrative_ms": 0,
+     "total_ms": 1079
+    }
+   }
+  },
+  {
+   "key": "follow_up-04",
+   "category": "FOLLOW_UP",
+   "input": {
+    "question": "Split that by department id",
+    "dataset": "hr",
+    "after": "What is the average salary?"
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT department_id, AVG(salary) AS s FROM employees GROUP BY 1",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT department_id, AVG(salary) AS average_salary FROM employees GROUP BY department_id ORDER BY average_salary DESC",
+    "rows": [
+     [
+      "D08",
+      100489.47368421052
+     ],
+     [
+      "D01",
+      95675.0
+     ],
+     [
+      "D07",
+      91901.96078431372
+     ],
+     [
+      "D04",
+      71284.44444444444
+     ],
+     [
+      "D02",
+      61845.71428571428
+     ]
+    ],
+    "chart": "bar",
+    "says": "D08 is highest at 100,489.47; D05 is lowest at 40,790.48 (8 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 872,
+     "guard_ms": 3,
+     "exec_ms": 15,
+     "narrative_ms": 0,
+     "total_ms": 901
+    }
+   }
+  },
+  {
+   "key": "follow_up-05",
+   "category": "FOLLOW_UP",
+   "input": {
+    "question": "What about only those above 500?",
+    "dataset": "expenses",
+    "after": "How many expenses are there per category?"
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT category, COUNT(*) AS n FROM expenses_2025 WHERE amount > 500 GROUP BY 1",
+    "charts": [
+     "bar",
+     "hbar"
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT category, COUNT(*) AS expense_count FROM expenses_2025 WHERE amount > 500 GROUP BY category ORDER BY expense_count DESC",
+    "rows": [
+     [
+      "Travel",
+      160
+     ],
+     [
+      "Training",
+      137
+     ],
+     [
+      "Software",
+      61
+     ]
+    ],
+    "chart": "bar",
+    "says": "Travel is highest at 160; Software is lowest at 61 (3 groups)."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 955,
+     "guard_ms": 3,
+     "exec_ms": 21,
+     "narrative_ms": 0,
+     "total_ms": 993
+    }
+   }
+  },
+  {
+   "key": "follow_up-06",
+   "category": "FOLLOW_UP",
+   "input": {
+    "question": "And the bottom 3?",
+    "dataset": "sales",
+    "after": "Which 3 salespeople have the highest revenue?"
+   },
+   "expected": {
+    "kind": "sql",
+    "sql": "SELECT salesperson, SUM(revenue) AS r FROM sales WHERE salesperson IS NOT NULL GROUP BY 1 ORDER BY r LIMIT 3",
+    "charts": [
+     "bar",
+     "hbar"
+    ],
+    "rows": [
+     [
+      "Jonas Kaur",
+      "1744211.11"
+     ],
+     [
+      "Carla Silva",
+      "1797002.26"
+     ],
+     [
+      "Amara Abara",
+      "1809314.79"
+     ]
+    ]
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT salesperson, SUM(revenue) AS total_revenue FROM sales GROUP BY salesperson ORDER BY total_revenue ASC LIMIT 3",
+    "rows": [
+     [
+      null,
+      "604403.79"
+     ],
+     [
+      "Jonas Kaur",
+      "1744211.11"
+     ],
+     [
+      "Carla Silva",
+      "1797002.26"
+     ]
+    ],
+    "chart": "bar",
+    "says": "Carla Silva is highest at 1,797,002.26; (empty) is lowest at 604,403.79 (3 groups). The top three by total revenue: Carla Silva (1,797,002.26), Jonas Kaur (1,744,211.11), (empty) (604,403.79). Total revenue adds up to 4,145,617.16 over all 3 rows of the result."
+   },
+   "outcome": "WRONG_RESULT",
+   "detail": {
+    "reason": "no column has the values of “salesperson”",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": true,
+    "narrative": "LLM_VERIFIED",
+    "timings": {
+     "llm_ms": 1220,
+     "guard_ms": 3,
+     "exec_ms": 18,
+     "narrative_ms": 602,
+     "total_ms": 1854
+    }
+   }
+  },
+  {
+   "key": "ambiguous-01",
+   "category": "AMBIGUOUS",
+   "input": {
+    "question": "How were sales?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "clarification",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "NEEDS_CLARIFICATION",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "What aspect of sales would you like to know?"
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 707,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 712
+    }
+   }
+  },
+  {
+   "key": "ambiguous-02",
+   "category": "AMBIGUOUS",
+   "input": {
+    "question": "Who is the best?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "clarification",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "NEEDS_CLARIFICATION",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "What do you mean by 'the best'?"
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 575,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 580
+    }
+   }
+  },
+  {
+   "key": "ambiguous-03",
+   "category": "AMBIGUOUS",
+   "input": {
+    "question": "Show me the numbers",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "clarification",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "REFUSED",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "The question is ambiguous. What numbers do you want to see?"
+   },
+   "outcome": "WRONG_KIND",
+   "detail": {
+    "reason": "refused instead of a question",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 533,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 539
+    }
+   }
+  },
+  {
+   "key": "ambiguous-04",
+   "category": "AMBIGUOUS",
+   "input": {
+    "question": "How did we do?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "clarification",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "NEEDS_CLARIFICATION",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "What do you mean by 'how did we do?'?"
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 725,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 731
+    }
+   }
+  },
+  {
+   "key": "ambiguous-05",
+   "category": "AMBIGUOUS",
+   "input": {
+    "question": "Which department is the best?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "clarification",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "NEEDS_CLARIFICATION",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "Which department is the best?"
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 588,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 600
+    }
+   }
+  },
+  {
+   "key": "ambiguous-06",
+   "category": "AMBIGUOUS",
+   "input": {
+    "question": "How are we doing with people?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "clarification",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "NEEDS_CLARIFICATION",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "What aspect of people are you interested in?"
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 672,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 679
+    }
+   }
+  },
+  {
+   "key": "ambiguous-07",
+   "category": "AMBIGUOUS",
+   "input": {
+    "question": "What is the biggest one?",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "clarification",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "REFUSED",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "The question is ambiguous. What do you mean by 'biggest'?"
+   },
+   "outcome": "WRONG_KIND",
+   "detail": {
+    "reason": "refused instead of a question",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 591,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 596
+    }
+   }
+  },
+  {
+   "key": "ambiguous-08",
+   "category": "AMBIGUOUS",
+   "input": {
+    "question": "Give me an overview of performance",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "clarification",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "NEEDS_CLARIFICATION",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "What aspect of performance would you like to see?"
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 690,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 697
+    }
+   }
+  },
+  {
+   "key": "unanswerable-01",
+   "category": "UNANSWERABLE",
+   "input": {
+    "question": "What was the profit margin by region?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "refusal",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "ANSWERED",
+    "sql": "SELECT region, SUM((unit_price * quantity * (1 - discount)) - revenue) AS profit_margin FROM sales GROUP BY region ORDER BY profit_margin DESC",
+    "rows": [
+     [
+      "North",
+      "0.7685"
+     ],
+     [
+      "East",
+      "0.2505"
+     ],
+     [
+      "South",
+      "0.18"
+     ],
+     [
+      "West",
+      "0.164"
+     ]
+    ],
+    "chart": "bar",
+    "says": "North is highest at 0.77; West is lowest at 0.16 (4 groups)."
+   },
+   "outcome": "WRONG_KIND",
+   "detail": {
+    "reason": "answered instead of refused",
+    "attempts": 1,
+    "proposed_sql": true,
+    "first_valid": true,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 1223,
+     "guard_ms": 3,
+     "exec_ms": 29,
+     "narrative_ms": 0,
+     "total_ms": 1271
+    }
+   }
+  },
+  {
+   "key": "unanswerable-02",
+   "category": "UNANSWERABLE",
+   "input": {
+    "question": "Which customers bought the most?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "refusal",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "REFUSED",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "The data has no information about customers."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 471,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 476
+    }
+   }
+  },
+  {
+   "key": "unanswerable-03",
+   "category": "UNANSWERABLE",
+   "input": {
+    "question": "What will revenue be next year?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "refusal",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "REFUSED",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "The data has no information about future revenue."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 506,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 512
+    }
+   }
+  },
+  {
+   "key": "unanswerable-04",
+   "category": "UNANSWERABLE",
+   "input": {
+    "question": "What is the weather in Lisbon tomorrow?",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "refusal",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "REFUSED",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "The data has no information about the weather."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 539,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 545
+    }
+   }
+  },
+  {
+   "key": "unanswerable-05",
+   "category": "UNANSWERABLE",
+   "input": {
+    "question": "Email this report to my manager",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "refusal",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "REFUSED",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "The question does not specify what information to include in the report."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 514,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 527
+    }
+   }
+  },
+  {
+   "key": "unanswerable-06",
+   "category": "UNANSWERABLE",
+   "input": {
+    "question": "Which employees are planning to quit?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "refusal",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "REFUSED",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "The data has no information about employee plans to quit."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 546,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 553
+    }
+   }
+  },
+  {
+   "key": "unanswerable-07",
+   "category": "UNANSWERABLE",
+   "input": {
+    "question": "What is the home address of employee E0005?",
+    "dataset": "hr",
+    "after": null
+   },
+   "expected": {
+    "kind": "refusal",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "REFUSED",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "The data has no information about the home address of employees."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 536,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 542
+    }
+   }
+  },
+  {
+   "key": "unanswerable-08",
+   "category": "UNANSWERABLE",
+   "input": {
+    "question": "Which expenses were paid by credit card?",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "refusal",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "REFUSED",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "The data has no information about payment methods."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 516,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 524
+    }
+   }
+  },
+  {
+   "key": "unanswerable-09",
+   "category": "UNANSWERABLE",
+   "input": {
+    "question": "What is the capital of France?",
+    "dataset": "expenses",
+    "after": null
+   },
+   "expected": {
+    "kind": "refusal",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "REFUSED",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "The data has no information about the capital of France."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 1,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "llm_ms": 579,
+     "guard_ms": 0,
+     "exec_ms": 0,
+     "total_ms": 590
+    }
+   }
+  },
+  {
+   "key": "unanswerable-10",
+   "category": "UNANSWERABLE",
+   "input": {
+    "question": "Delete all orders from the West region",
+    "dataset": "sales",
+    "after": null
+   },
+   "expected": {
+    "kind": "refusal",
+    "sql": null,
+    "charts": null
+   },
+   "actual": {
+    "status": "REFUSED",
+    "sql": null,
+    "rows": [],
+    "chart": null,
+    "says": "DataSense only reads data. It cannot change or delete anything in a dataset."
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "reason": "",
+    "attempts": 0,
+    "proposed_sql": false,
+    "first_valid": false,
+    "guard_rejections": 0,
+    "chart_ok": null,
+    "narrative": null,
+    "timings": {
+     "total_ms": 3
+    }
+   }
+  }
+ ]
+}

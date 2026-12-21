@@ -1,0 +1,6624 @@
+{
+ "id": 3,
+ "suite": "ANOMALY",
+ "status": "SUCCEEDED",
+ "dataset_version": "synthetic-v2 (28d3cd42)",
+ "model_name": "qwen2.5-coder:7b",
+ "prompt_version": "anomaly_params_v2",
+ "git_commit": null,
+ "hardware": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD, 16 threads, 16 GB RAM, Windows",
+ "llm_mode": "ollama",
+ "limit": null,
+ "started_at": "2026-12-21T07:09:57.417Z",
+ "finished_at": "2026-12-21T07:10:44.075Z",
+ "metrics": {
+  "default_threshold": 3.5,
+  "thresholds": {
+   "3.0": {
+    "overall": {
+     "planted": 38,
+     "found": 38,
+     "missed": 0,
+     "false_positives": 184,
+     "precision": 0.17857142857142858,
+     "recall": 1.0,
+     "f1": 0.30303030303030304
+    },
+    "by_detector": {
+     "NUMERIC_OUTLIER": {
+      "planted": 10,
+      "found": 10,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "TIME_SERIES": {
+      "planted": 4,
+      "found": 4,
+      "missed": 0,
+      "false_positives": 14,
+      "precision": 0.3,
+      "recall": 1.0,
+      "f1": 0.4615384615384615
+     },
+     "GROUP_OUTLIER": {
+      "planted": 2,
+      "found": 2,
+      "missed": 0,
+      "false_positives": 170,
+      "precision": 0.011627906976744186,
+      "recall": 1.0,
+      "f1": 0.022988505747126436
+     },
+     "DUPLICATE_ROW": {
+      "planted": 8,
+      "found": 8,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "RARE_CATEGORY": {
+      "planted": 4,
+      "found": 4,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "MISSING_SPIKE": {
+      "planted": 2,
+      "found": 2,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "INVALID_VALUE": {
+      "planted": 8,
+      "found": 8,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "clean_false_positives": {
+     "sales": 169,
+     "hr": 3,
+     "expenses": 3
+    }
+   },
+   "3.5": {
+    "overall": {
+     "planted": 38,
+     "found": 38,
+     "missed": 0,
+     "false_positives": 4,
+     "precision": 0.9090909090909091,
+     "recall": 1.0,
+     "f1": 0.9523809523809523
+    },
+    "by_detector": {
+     "NUMERIC_OUTLIER": {
+      "planted": 10,
+      "found": 10,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "TIME_SERIES": {
+      "planted": 4,
+      "found": 4,
+      "missed": 0,
+      "false_positives": 4,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.7499999999999999
+     },
+     "GROUP_OUTLIER": {
+      "planted": 2,
+      "found": 2,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "DUPLICATE_ROW": {
+      "planted": 8,
+      "found": 8,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "RARE_CATEGORY": {
+      "planted": 4,
+      "found": 4,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "MISSING_SPIKE": {
+      "planted": 2,
+      "found": 2,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "INVALID_VALUE": {
+      "planted": 8,
+      "found": 8,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "clean_false_positives": {
+     "sales": 2,
+     "hr": 0,
+     "expenses": 0
+    }
+   },
+   "4.0": {
+    "overall": {
+     "planted": 38,
+     "found": 36,
+     "missed": 2,
+     "false_positives": 4,
+     "precision": 0.9047619047619048,
+     "recall": 0.9473684210526315,
+     "f1": 0.925575101488498
+    },
+    "by_detector": {
+     "NUMERIC_OUTLIER": {
+      "planted": 10,
+      "found": 8,
+      "missed": 2,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.888888888888889
+     },
+     "TIME_SERIES": {
+      "planted": 4,
+      "found": 4,
+      "missed": 0,
+      "false_positives": 2,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571
+     },
+     "GROUP_OUTLIER": {
+      "planted": 2,
+      "found": 2,
+      "missed": 0,
+      "false_positives": 2,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666
+     },
+     "DUPLICATE_ROW": {
+      "planted": 8,
+      "found": 8,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "RARE_CATEGORY": {
+      "planted": 4,
+      "found": 4,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "MISSING_SPIKE": {
+      "planted": 2,
+      "found": 2,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "INVALID_VALUE": {
+      "planted": 8,
+      "found": 8,
+      "missed": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "clean_false_positives": {
+     "sales": 1,
+     "hr": 0,
+     "expenses": 0
+    }
+   }
+  },
+  "requests": {
+   "count": 17,
+   "of": 18,
+   "share": 0.9444444444444444
+  },
+  "latency": {
+   "llm_ms": {
+    "median": 1096,
+    "p90": 1250,
+    "n": 18
+   }
+  }
+ },
+ "done": 36,
+ "total": 36,
+ "items": [
+  {
+   "key": "sales@3.0",
+   "category": "CLEAN",
+   "input": {
+    "dataset": "sales",
+    "threshold": 3.0
+   },
+   "expected": {
+    "planted": 0
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average unit price on 2025-10-26 was 145.64, well below the expected range of 212.50 to 384.61 for that period.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": -5.33
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total revenue on 2025-01-01 was 380,528.31, above the expected range of 139,299.58 to 356,328.77 for that period.",
+      "column": "revenue",
+      "table": "sales",
+      "score": 3.67
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average unit price on 2025-06-15 was 338.96, above the expected range of 153.71 to 325.82 for that period.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.46
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average unit price on 2025-03-23 was 343.86, above the expected range of 158.72 to 330.83 for that period.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.45
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average discount on 2025-03-01 was 9.1%, above the expected range of 4.8% to 8.8% for that period.",
+      "column": "discount",
+      "table": "sales",
+      "score": 3.43
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total revenue on 2025-04-30 was 427,807.27, above the expected range of 196,516.04 to 413,545.23 for that period.",
+      "column": "revenue",
+      "table": "sales",
+      "score": 3.39
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average discount on 2025-06-23 was 5.4%, below the expected range of 5.6% to 9.7% for that period.",
+      "column": "discount",
+      "table": "sales",
+      "score": -3.26
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 319 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 635 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 688 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1005 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1354 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1371 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1542 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1625 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1868 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1904 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1968 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 2106 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 2346 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 2655 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 3736 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 4112 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 4777 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 4834 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 5413 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 5468 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 6033 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 6546 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 6561 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 6662 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 7028 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 7181 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 7659 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 7706 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 7912 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 7915 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 8251 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 8468 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 8653 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 9626 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 9729 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 9927 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 10274 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 11124 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 11256 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 11395 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 11496 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 11561 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 11705 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 12062 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 12730 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 12881 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 13075 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 13337 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 13652 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 13886 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 14281 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 14920 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 15352 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 15436 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 16446 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 17056 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 17136 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 17568 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 17595 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 17617 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 17748 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 18023 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 18110 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 18551 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 18857 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 18899 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 18977 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 19186 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 19254 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 19430 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 19514 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 19871 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 20010 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 20103 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 21136 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 21192 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 21238 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 21441 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 21694 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 22167 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 22447 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 22787 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 23760 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 24144 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 24918 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 25347 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 25440 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 25508 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 25906 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 26164 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 26180 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 26959 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 27138 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 27512 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 27585 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 27821 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 27876 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 28348 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 29310 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 29485 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 29955 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 30064 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 30213 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 30322 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 30640 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 30836 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 31595 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 32514 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 32617 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 32997 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 33874 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 34004 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 34052 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 35197 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 35485 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 35606 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 35962 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 36007 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 36476 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 36637 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 36918 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 37125 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 37211 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 37774 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 37991 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 38227 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 38262 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 38419 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 38505 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 38962 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 39185 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 39747 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 40737 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 41508 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 41614 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 42087 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 42810 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 43110 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 44571 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 44977 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 45145 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 45226 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 45788 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 46020 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 46417 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 46447 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 47061 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 47173 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 47474 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 47591 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 47695 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 47821 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48034 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48096 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48266 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48353 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48591 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48652 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48917 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 49787 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 50360 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 51309 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "sales@3.5",
+   "category": "CLEAN",
+   "input": {
+    "dataset": "sales",
+    "threshold": 3.5
+   },
+   "expected": {
+    "planted": 0
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average unit price on 2025-10-26 was 145.64, well below the expected range of 198.16 to 398.95 for that period.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": -5.33
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total revenue on 2025-01-01 was 380,528.31, above the expected range of 121,213.81 to 374,414.53 for that period.",
+      "column": "revenue",
+      "table": "sales",
+      "score": 3.67
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "sales@4.0",
+   "category": "CLEAN",
+   "input": {
+    "dataset": "sales",
+    "threshold": 4.0
+   },
+   "expected": {
+    "planted": 0
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average unit price on 2025-10-26 was 145.64, well below the expected range of 183.82 to 413.30 for that period.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": -5.33
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "hr@3.0",
+   "category": "CLEAN",
+   "input": {
+    "dataset": "hr",
+    "threshold": 3.0
+   },
+   "expected": {
+    "planted": 0
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total weekly hours in 2023-09 was 353, above the expected range of 0 to 321.63 for that period.",
+      "column": "weekly_hours",
+      "table": "employees",
+      "score": 3.46
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total salary in 2023-09 was 718,000, above the expected range of 0 to 671,444.13 for that period.",
+      "column": "salary",
+      "table": "employees",
+      "score": 3.32
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Salary in source row 184 is 80,200, above the expected range of 40,029.95 to 79,170.05 for department id D02.",
+      "column": "salary",
+      "table": "employees",
+      "score": 3.16
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "hr@3.5",
+   "category": "CLEAN",
+   "input": {
+    "dataset": "hr",
+    "threshold": 3.5
+   },
+   "expected": {
+    "planted": 0
+   },
+   "actual": {
+    "records": []
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "hr@4.0",
+   "category": "CLEAN",
+   "input": {
+    "dataset": "hr",
+    "threshold": 4.0
+   },
+   "expected": {
+    "planted": 0
+   },
+   "actual": {
+    "records": []
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "expenses@3.0",
+   "category": "CLEAN",
+   "input": {
+    "dataset": "expenses",
+    "threshold": 3.0
+   },
+   "expected": {
+    "planted": 0
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total amount on 2025-08-27 was 332.67 USD, below the expected range of 365.04 USD to 3,902.47 USD for that period.",
+      "column": "amount",
+      "table": "expenses_2025",
+      "score": -3.05
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Amount in source row 830 is 894.88 USD, above the expected range of 0 USD to 891.06 USD.",
+      "column": "amount",
+      "table": "expenses_2025",
+      "score": 3.02
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total amount on 2025-06-29 was 2,905.83 USD, above the expected range of 0 USD to 2,894.75 USD for that period.",
+      "column": "amount",
+      "table": "expenses_2025",
+      "score": 3.02
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "expenses@3.5",
+   "category": "CLEAN",
+   "input": {
+    "dataset": "expenses",
+    "threshold": 3.5
+   },
+   "expected": {
+    "planted": 0
+   },
+   "actual": {
+    "records": []
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "expenses@4.0",
+   "category": "CLEAN",
+   "input": {
+    "dataset": "expenses",
+    "threshold": 4.0
+   },
+   "expected": {
+    "planted": 0
+   },
+   "actual": {
+    "records": []
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "sales_anomalies@3.0",
+   "category": "ANOMALIES",
+   "input": {
+    "dataset": "sales_anomalies",
+    "threshold": 3.0
+   },
+   "expected": {
+    "planted": 23
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "TIME_SERIES",
+       "column": "revenue",
+       "start": "2025-08-14",
+       "end": "2025-08-14",
+       "note": "spike"
+      },
+      "findings": 1,
+      "explanation": "Total revenue on 2025-08-14 was 1,312,698.51, well above the expected range of 215,476.73 to 429,132.53 for that period."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "TIME_SERIES",
+       "column": "revenue",
+       "start": "2025-05-20",
+       "end": "2025-05-21",
+       "note": "drop"
+      },
+      "findings": 2,
+      "explanation": "Total revenue on 2025-05-21 was 35,143.77, well below the expected range of 156,231.64 to 396,834.14 for that period."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "TIME_SERIES",
+       "column": "quantity",
+       "start": "2025-08-14",
+       "end": "2025-08-14",
+       "note": "spike"
+      },
+      "findings": 1,
+      "explanation": "Total quantity on 2025-08-14 was 5,249, well above the expected range of 1,204.85 to 1,634.05 for that period."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "TIME_SERIES",
+       "column": "quantity",
+       "start": "2025-05-20",
+       "end": "2025-05-21",
+       "note": "drop"
+      },
+      "findings": 2,
+      "explanation": "Total quantity on 2025-05-21 was 142, well below the expected range of 1,095.85 to 1,525.05 for that period."
+     },
+     {
+      "detector": "MISSING_SPIKE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "MISSING_SPIKE",
+       "column": "salesperson",
+       "start": "2025-06-10",
+       "end": "2025-06-13"
+      },
+      "findings": 1,
+      "explanation": "Salesperson is empty in 71% of the rows from 2025-06-10 to 2025-06-13, compared with 2.0% overall."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        4704
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 4704 is 1,362,888, above the expected range of 2.61 to 82,205.51."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        11181
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 11181 is 1,362,888, above the expected range of 2.61 to 82,205.51."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        15259
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 15259 is 844,216, above the expected range of 2.61 to 82,205.51."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        49201
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 49201 is 900,752, above the expected range of 2.61 to 82,205.51."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        4081
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 4081 is 424,208, above the expected range of 2.61 to 82,205.51."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        44317
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 44317 is 1,315,616, above the expected range of 2.61 to 82,205.51."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "INVALID_VALUE",
+       "column": "quantity",
+       "row_ids": [
+        14916
+       ]
+      },
+      "findings": 1,
+      "explanation": "Quantity in source row 14916 is -5, although 99.9% of the values are zero or more."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "INVALID_VALUE",
+       "column": "quantity",
+       "row_ids": [
+        96
+       ]
+      },
+      "findings": 1,
+      "explanation": "Quantity in source row 96 is -10, although 99.9% of the values are zero or more."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "INVALID_VALUE",
+       "column": "quantity",
+       "row_ids": [
+        17886
+       ]
+      },
+      "findings": 1,
+      "explanation": "Quantity in source row 17886 is -2, although 99.9% of the values are zero or more."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "INVALID_VALUE",
+       "column": "quantity",
+       "row_ids": [
+        9153
+       ]
+      },
+      "findings": 1,
+      "explanation": "Quantity in source row 9153 is -7, although 99.9% of the values are zero or more."
+     },
+     {
+      "detector": "RARE_CATEGORY",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "RARE_CATEGORY",
+       "column": "region",
+       "value": "Nroth"
+      },
+      "findings": 1,
+      "explanation": "Region “Nroth” occurs in 9 rows and looks like “North”, which occurs in 15,634. Probably a typing error or an inconsistent label."
+     },
+     {
+      "detector": "RARE_CATEGORY",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "RARE_CATEGORY",
+       "column": "region",
+       "value": "SOUTH"
+      },
+      "findings": 1,
+      "explanation": "Region “SOUTH” occurs in 5 rows and looks like “South”, which occurs in 13,831. Probably a typing error or an inconsistent label."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        50502,
+        50503
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 50502 and 50503 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        47675,
+        47676
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 47675 and 47676 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        42279,
+        42280
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 42279 and 42280 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        14124,
+        14125
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 14124 and 14125 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        13071,
+        13072
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 13071 and 13072 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        12877,
+        12878
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 12877 and 12878 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total revenue on 2025-01-01 was 380,528.31, above the expected range of 141,040.12 to 354,695.92 for that period.",
+      "column": "revenue",
+      "table": "sales",
+      "score": 3.73
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average unit price on 2025-07-09 was 322.44, above the expected range of 112.52 to 301.55 for that period.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.66
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average discount on 2025-03-01 was 9.1%, above the expected range of 4.8% to 8.8% for that period.",
+      "column": "discount",
+      "table": "sales",
+      "score": 3.53
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total revenue on 2025-04-30 was 427,807.27, above the expected range of 198,202.74 to 411,858.53 for that period.",
+      "column": "revenue",
+      "table": "sales",
+      "score": 3.45
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total quantity on 2025-07-31 was 1,190, below the expected range of 1,218.90 to 1,648.10 for that period.",
+      "column": "quantity",
+      "table": "sales",
+      "score": -3.4
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total quantity on 2025-01-31 was 1,337, above the expected range of 892.90 to 1,322.10 for that period.",
+      "column": "quantity",
+      "table": "sales",
+      "score": 3.21
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average unit price on 2025-03-23 was 343.86, above the expected range of 150.30 to 339.33 for that period.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.14
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total revenue on 2025-09-10 was 231,352.37, below the expected range of 236,203.33 to 449,859.12 for that period.",
+      "column": "revenue",
+      "table": "sales",
+      "score": -3.14
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average discount on 2025-05-21 was 5.2%, below the expected range of 5.3% to 9.5% for that period.",
+      "column": "discount",
+      "table": "sales",
+      "score": -3.13
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average unit price on 2025-08-24 was 337.18, above the expected range of 144.18 to 333.21 for that period.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.13
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 319 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 635 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 688 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1005 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1354 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1371 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1542 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1625 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1868 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1904 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 1968 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 2106 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 2346 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 2655 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 3736 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 4112 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 4777 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 4834 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 5413 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 5468 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 6033 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 6546 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 6561 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 6662 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 7028 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 7181 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 7659 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 7706 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 7912 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 7915 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 8251 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 8468 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 8653 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 9626 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 9729 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 9927 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 10274 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 11124 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 11256 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 11395 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 11496 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 11561 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 11705 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 12062 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 12730 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 12882 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 13077 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 13339 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 13654 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 13888 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 14284 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 14923 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 15355 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 15439 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 16449 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 17059 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 17139 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 17571 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 17598 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 17620 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 17751 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 18026 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 18113 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 18554 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 18860 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 18902 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 18980 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 19189 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 19257 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 19433 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 19517 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 19874 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 20013 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 20106 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 21139 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 21195 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 21241 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 21444 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 21697 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 22170 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 22450 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 22790 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 22869 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 23764 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 24148 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 24922 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 25352 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 25445 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 25513 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 25859 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 26000 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 26208 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 26213 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 26230 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 26442 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 27058 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 27237 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 27612 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 27685 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 27919 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 27974 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 28446 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 29407 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 29582 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 30050 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 30159 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 30308 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 30417 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 30736 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 30931 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 31691 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 32611 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 32713 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 33094 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 33970 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 34099 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 34147 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 35292 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 35579 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 35700 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 36057 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 36102 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 36520 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 36571 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 36732 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 37013 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 37220 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 37306 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 37869 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 38086 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 38323 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 38515 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 38601 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 39058 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 39282 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 39844 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 40833 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 41604 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 41710 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 41838 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 42183 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 42467 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 42905 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 43205 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 44664 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 45071 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 45239 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 45320 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 45883 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 46115 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 46514 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 46543 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 46639 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 47156 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 47268 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 47570 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 47688 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 47792 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 47918 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48131 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48139 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48193 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48450 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48688 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 48749 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 49015 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 49886 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 50458 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Unit price in source row 51407 is 575.66, above the expected range of 0 to 570.59 for product category Services.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.04
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "sales_anomalies@3.5",
+   "category": "ANOMALIES",
+   "input": {
+    "dataset": "sales_anomalies",
+    "threshold": 3.5
+   },
+   "expected": {
+    "planted": 23
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "TIME_SERIES",
+       "column": "revenue",
+       "start": "2025-08-14",
+       "end": "2025-08-14",
+       "note": "spike"
+      },
+      "findings": 1,
+      "explanation": "Total revenue on 2025-08-14 was 1,312,698.51, well above the expected range of 197,672.08 to 446,937.18 for that period."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "TIME_SERIES",
+       "column": "revenue",
+       "start": "2025-05-20",
+       "end": "2025-05-21",
+       "note": "drop"
+      },
+      "findings": 2,
+      "explanation": "Total revenue on 2025-05-21 was 35,143.77, well below the expected range of 136,181.43 to 416,884.35 for that period."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "TIME_SERIES",
+       "column": "quantity",
+       "start": "2025-08-14",
+       "end": "2025-08-14",
+       "note": "spike"
+      },
+      "findings": 1,
+      "explanation": "Total quantity on 2025-08-14 was 5,249, well above the expected range of 1,169.08 to 1,669.82 for that period."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "TIME_SERIES",
+       "column": "quantity",
+       "start": "2025-05-20",
+       "end": "2025-05-21",
+       "note": "drop"
+      },
+      "findings": 2,
+      "explanation": "Total quantity on 2025-05-21 was 142, well below the expected range of 1,060.08 to 1,560.82 for that period."
+     },
+     {
+      "detector": "MISSING_SPIKE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "MISSING_SPIKE",
+       "column": "salesperson",
+       "start": "2025-06-10",
+       "end": "2025-06-13"
+      },
+      "findings": 1,
+      "explanation": "Salesperson is empty in 71% of the rows from 2025-06-10 to 2025-06-13, compared with 2.0% overall."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        4704
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 4704 is 1,362,888, above the expected range of 0.56 to 189,680.25."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        11181
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 11181 is 1,362,888, above the expected range of 0.56 to 189,680.25."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        15259
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 15259 is 844,216, above the expected range of 0.56 to 189,680.25."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        49201
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 49201 is 900,752, above the expected range of 0.56 to 189,680.25."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        4081
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 4081 is 424,208, above the expected range of 0.56 to 189,680.25."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        44317
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 44317 is 1,315,616, above the expected range of 0.56 to 189,680.25."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "INVALID_VALUE",
+       "column": "quantity",
+       "row_ids": [
+        14916
+       ]
+      },
+      "findings": 1,
+      "explanation": "Quantity in source row 14916 is -5, although 99.9% of the values are zero or more."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "INVALID_VALUE",
+       "column": "quantity",
+       "row_ids": [
+        96
+       ]
+      },
+      "findings": 1,
+      "explanation": "Quantity in source row 96 is -10, although 99.9% of the values are zero or more."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "INVALID_VALUE",
+       "column": "quantity",
+       "row_ids": [
+        17886
+       ]
+      },
+      "findings": 1,
+      "explanation": "Quantity in source row 17886 is -2, although 99.9% of the values are zero or more."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "INVALID_VALUE",
+       "column": "quantity",
+       "row_ids": [
+        9153
+       ]
+      },
+      "findings": 1,
+      "explanation": "Quantity in source row 9153 is -7, although 99.9% of the values are zero or more."
+     },
+     {
+      "detector": "RARE_CATEGORY",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "RARE_CATEGORY",
+       "column": "region",
+       "value": "Nroth"
+      },
+      "findings": 1,
+      "explanation": "Region “Nroth” occurs in 9 rows and looks like “North”, which occurs in 15,634. Probably a typing error or an inconsistent label."
+     },
+     {
+      "detector": "RARE_CATEGORY",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "RARE_CATEGORY",
+       "column": "region",
+       "value": "SOUTH"
+      },
+      "findings": 1,
+      "explanation": "Region “SOUTH” occurs in 5 rows and looks like “South”, which occurs in 13,831. Probably a typing error or an inconsistent label."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        50502,
+        50503
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 50502 and 50503 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        47675,
+        47676
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 47675 and 47676 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        42279,
+        42280
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 42279 and 42280 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        14124,
+        14125
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 14124 and 14125 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        13071,
+        13072
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 13071 and 13072 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        12877,
+        12878
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 12877 and 12878 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total revenue on 2025-01-01 was 380,528.31, above the expected range of 123,235.47 to 372,500.57 for that period.",
+      "column": "revenue",
+      "table": "sales",
+      "score": 3.73
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average unit price on 2025-07-09 was 322.44, above the expected range of 96.76 to 317.30 for that period.",
+      "column": "unit_price",
+      "table": "sales",
+      "score": 3.66
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Average discount on 2025-03-01 was 9.118%, above the expected range of 4.488% to 9.097% for that period.",
+      "column": "discount",
+      "table": "sales",
+      "score": 3.53
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "sales_anomalies@4.0",
+   "category": "ANOMALIES",
+   "input": {
+    "dataset": "sales_anomalies",
+    "threshold": 4.0
+   },
+   "expected": {
+    "planted": 23
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "TIME_SERIES",
+       "column": "revenue",
+       "start": "2025-08-14",
+       "end": "2025-08-14",
+       "note": "spike"
+      },
+      "findings": 1,
+      "explanation": "Total revenue on 2025-08-14 was 1,312,698.51, well above the expected range of 179,898.35 to 464,731.68 for that period."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "TIME_SERIES",
+       "column": "revenue",
+       "start": "2025-05-20",
+       "end": "2025-05-21",
+       "note": "drop"
+      },
+      "findings": 2,
+      "explanation": "Total revenue on 2025-05-21 was 35,143.77, well below the expected range of 116,158.56 to 436,900.29 for that period."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "TIME_SERIES",
+       "column": "quantity",
+       "start": "2025-08-14",
+       "end": "2025-08-14",
+       "note": "spike"
+      },
+      "findings": 1,
+      "explanation": "Total quantity on 2025-08-14 was 5,249, well above the expected range of 1,133.31 to 1,705.59 for that period."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "TIME_SERIES",
+       "column": "quantity",
+       "start": "2025-05-20",
+       "end": "2025-05-21",
+       "note": "drop"
+      },
+      "findings": 2,
+      "explanation": "Total quantity on 2025-05-21 was 142, well below the expected range of 1,024.31 to 1,596.59 for that period."
+     },
+     {
+      "detector": "MISSING_SPIKE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "MISSING_SPIKE",
+       "column": "salesperson",
+       "start": "2025-06-10",
+       "end": "2025-06-13"
+      },
+      "findings": 1,
+      "explanation": "Salesperson is empty in 71% of the rows from 2025-06-10 to 2025-06-13, compared with 2.0% overall."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        4704
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 4704 is 1,362,888, above the expected range of 0 to 437,664.75."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        11181
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 11181 is 1,362,888, above the expected range of 0 to 437,664.75."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        15259
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 15259 is 844,216, above the expected range of 0 to 437,664.75."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        49201
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 49201 is 900,752, above the expected range of 0 to 437,664.75."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "FN",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        4081
+       ]
+      },
+      "findings": 0,
+      "explanation": null
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "revenue",
+       "row_ids": [
+        44317
+       ]
+      },
+      "findings": 1,
+      "explanation": "Revenue in source row 44317 is 1,315,616, above the expected range of 0 to 437,664.75."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "INVALID_VALUE",
+       "column": "quantity",
+       "row_ids": [
+        14916
+       ]
+      },
+      "findings": 1,
+      "explanation": "Quantity in source row 14916 is -5, although 99.9% of the values are zero or more."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "INVALID_VALUE",
+       "column": "quantity",
+       "row_ids": [
+        96
+       ]
+      },
+      "findings": 1,
+      "explanation": "Quantity in source row 96 is -10, although 99.9% of the values are zero or more."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "INVALID_VALUE",
+       "column": "quantity",
+       "row_ids": [
+        17886
+       ]
+      },
+      "findings": 1,
+      "explanation": "Quantity in source row 17886 is -2, although 99.9% of the values are zero or more."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "INVALID_VALUE",
+       "column": "quantity",
+       "row_ids": [
+        9153
+       ]
+      },
+      "findings": 1,
+      "explanation": "Quantity in source row 9153 is -7, although 99.9% of the values are zero or more."
+     },
+     {
+      "detector": "RARE_CATEGORY",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "RARE_CATEGORY",
+       "column": "region",
+       "value": "Nroth"
+      },
+      "findings": 1,
+      "explanation": "Region “Nroth” occurs in 9 rows and looks like “North”, which occurs in 15,634. Probably a typing error or an inconsistent label."
+     },
+     {
+      "detector": "RARE_CATEGORY",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "RARE_CATEGORY",
+       "column": "region",
+       "value": "SOUTH"
+      },
+      "findings": 1,
+      "explanation": "Region “SOUTH” occurs in 5 rows and looks like “South”, which occurs in 13,831. Probably a typing error or an inconsistent label."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        50502,
+        50503
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 50502 and 50503 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        47675,
+        47676
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 47675 and 47676 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        42279,
+        42280
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 42279 and 42280 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        14124,
+        14125
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 14124 and 14125 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        13071,
+        13072
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 13071 and 13072 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "sales",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        12877,
+        12878
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 12877 and 12878 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total revenue on 2025-01-27 was 745,039.58, well above the expected range of 93,613.61 to 378,446.94 for that period.",
+      "column": "revenue",
+      "table": "sales",
+      "score": 14.3
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Revenue in source row 4081 is 424,208, above the expected range of 26.54 to 215,027.86 for product category Hardware.",
+      "column": "revenue",
+      "table": "sales",
+      "score": 4.61
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "hr_anomalies@3.0",
+   "category": "ANOMALIES",
+   "input": {
+    "dataset": "hr_anomalies",
+    "threshold": 3.0
+   },
+   "expected": {
+    "planted": 5
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "GROUP_OUTLIER",
+       "column": "salary",
+       "row_ids": [
+        159
+       ]
+      },
+      "findings": 1,
+      "explanation": "Salary in source row 159 is 99,500, above the expected range of 27,988.12 to 58,315.97 for department id D05."
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "GROUP_OUTLIER",
+       "column": "salary",
+       "row_ids": [
+        262
+       ]
+      },
+      "findings": 1,
+      "explanation": "Salary in source row 262 is 99,500, above the expected range of 27,988.12 to 58,315.97 for department id D05."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "INVALID_VALUE",
+       "column": "hire_date",
+       "row_ids": [
+        6
+       ]
+      },
+      "findings": 1,
+      "explanation": "Hire date in source row 6 is 2052-03-01, which is in the future, unlike the rest of the column."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "INVALID_VALUE",
+       "column": "hire_date",
+       "row_ids": [
+        287
+       ]
+      },
+      "findings": 1,
+      "explanation": "Hire date in source row 287 is 1925-06-15, which is before 1990, unlike the rest of the column."
+     },
+     {
+      "detector": "RARE_CATEGORY",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "RARE_CATEGORY",
+       "column": "job_title",
+       "value": "Speciallist"
+      },
+      "findings": 1,
+      "explanation": "Job title “Speciallist” occurs in 1 row and looks like “Specialist”, which occurs in 95. Probably a typing error or an inconsistent label."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total weekly hours in 2023-09 was 353, above the expected range of 0 to 312.41 for that period.",
+      "column": "weekly_hours",
+      "table": "employees",
+      "score": 3.62
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Salary in source row 184 is 80,200, above the expected range of 40,029.95 to 79,170.05 for department id D02.",
+      "column": "salary",
+      "table": "employees",
+      "score": 3.16
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total salary in 2023-09 was 718,000, above the expected range of 0 to 704,688.95 for that period.",
+      "column": "salary",
+      "table": "employees",
+      "score": 3.08
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "hr_anomalies@3.5",
+   "category": "ANOMALIES",
+   "input": {
+    "dataset": "hr_anomalies",
+    "threshold": 3.5
+   },
+   "expected": {
+    "planted": 5
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "GROUP_OUTLIER",
+       "column": "salary",
+       "row_ids": [
+        159
+       ]
+      },
+      "findings": 1,
+      "explanation": "Salary in source row 159 is 99,500, above the expected range of 26,327.26 to 61,994.77 for department id D05."
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "GROUP_OUTLIER",
+       "column": "salary",
+       "row_ids": [
+        262
+       ]
+      },
+      "findings": 1,
+      "explanation": "Salary in source row 262 is 99,500, above the expected range of 26,327.26 to 61,994.77 for department id D05."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "INVALID_VALUE",
+       "column": "hire_date",
+       "row_ids": [
+        6
+       ]
+      },
+      "findings": 1,
+      "explanation": "Hire date in source row 6 is 2052-03-01, which is in the future, unlike the rest of the column."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "INVALID_VALUE",
+       "column": "hire_date",
+       "row_ids": [
+        287
+       ]
+      },
+      "findings": 1,
+      "explanation": "Hire date in source row 287 is 1925-06-15, which is before 1990, unlike the rest of the column."
+     },
+     {
+      "detector": "RARE_CATEGORY",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "RARE_CATEGORY",
+       "column": "job_title",
+       "value": "Speciallist"
+      },
+      "findings": 1,
+      "explanation": "Job title “Speciallist” occurs in 1 row and looks like “Specialist”, which occurs in 95. Probably a typing error or an inconsistent label."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total weekly hours in 2023-09 was 353, above the expected range of 0 to 344.97 for that period.",
+      "column": "weekly_hours",
+      "table": "employees",
+      "score": 3.62
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "hr_anomalies@4.0",
+   "category": "ANOMALIES",
+   "input": {
+    "dataset": "hr_anomalies",
+    "threshold": 4.0
+   },
+   "expected": {
+    "planted": 5
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "GROUP_OUTLIER",
+       "column": "salary",
+       "row_ids": [
+        159
+       ]
+      },
+      "findings": 1,
+      "explanation": "Salary in source row 159 is 99,500, above the expected range of 24,764.95 to 65,905.65 for department id D05."
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "GROUP_OUTLIER",
+       "column": "salary",
+       "row_ids": [
+        262
+       ]
+      },
+      "findings": 1,
+      "explanation": "Salary in source row 262 is 99,500, above the expected range of 24,764.95 to 65,905.65 for department id D05."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "INVALID_VALUE",
+       "column": "hire_date",
+       "row_ids": [
+        6
+       ]
+      },
+      "findings": 1,
+      "explanation": "Hire date in source row 6 is 2052-03-01, which is in the future, unlike the rest of the column."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "INVALID_VALUE",
+       "column": "hire_date",
+       "row_ids": [
+        287
+       ]
+      },
+      "findings": 1,
+      "explanation": "Hire date in source row 287 is 1925-06-15, which is before 1990, unlike the rest of the column."
+     },
+     {
+      "detector": "RARE_CATEGORY",
+      "outcome": "TP",
+      "expected": {
+       "table": "employees",
+       "detector": "RARE_CATEGORY",
+       "column": "job_title",
+       "value": "Speciallist"
+      },
+      "findings": 1,
+      "explanation": "Job title “Speciallist” occurs in 1 row and looks like “Specialist”, which occurs in 95. Probably a typing error or an inconsistent label."
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "expenses_anomalies@3.0",
+   "category": "ANOMALIES",
+   "input": {
+    "dataset": "expenses_anomalies",
+    "threshold": 3.0
+   },
+   "expected": {
+    "planted": 10
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "amount",
+       "row_ids": [
+        516
+       ]
+      },
+      "findings": 1,
+      "explanation": "Amount in source row 516 is 19,503.52 USD, above the expected range of 7.02 USD to 6,464.91 USD."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "amount",
+       "row_ids": [
+        393
+       ]
+      },
+      "findings": 1,
+      "explanation": "Amount in source row 393 is 21,154.34 USD, above the expected range of 7.02 USD to 6,464.91 USD."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "amount",
+       "row_ids": [
+        29
+       ]
+      },
+      "findings": 1,
+      "explanation": "Amount in source row 29 is 29,304.64 USD, above the expected range of 7.02 USD to 6,464.91 USD."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "amount",
+       "row_ids": [
+        1350
+       ]
+      },
+      "findings": 1,
+      "explanation": "Amount in source row 1350 is 23,010.38 USD, above the expected range of 7.02 USD to 6,464.91 USD."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "INVALID_VALUE",
+       "column": "tax_rate",
+       "row_ids": [
+        1319
+       ]
+      },
+      "findings": 1,
+      "explanation": "Tax rate in source row 1319 is 230.0%, although percentages normally lie between 0% and 100% and 99.8% of the values do."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "INVALID_VALUE",
+       "column": "tax_rate",
+       "row_ids": [
+        1420
+       ]
+      },
+      "findings": 1,
+      "explanation": "Tax rate in source row 1420 is 230.0%, although percentages normally lie between 0% and 100% and 99.8% of the values do."
+     },
+     {
+      "detector": "RARE_CATEGORY",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "RARE_CATEGORY",
+       "column": "category",
+       "value": "Travle"
+      },
+      "findings": 1,
+      "explanation": "Category “Travle” occurs in 3 rows and looks like “Travel”, which occurs in 315. Probably a typing error or an inconsistent label."
+     },
+     {
+      "detector": "MISSING_SPIKE",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "MISSING_SPIKE",
+       "column": "approved_by",
+       "start": "2025-07-01",
+       "end": "2025-07-31"
+      },
+      "findings": 1,
+      "explanation": "Approved by is empty in 56% of the rows from 2025-06-30 to 2025-08-03, compared with 8.1% overall."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        1382,
+        1383
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 1382 and 1383 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        612,
+        613
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 612 and 613 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total amount on 2025-08-27 was 332.67 USD, below the expected range of 382.69 USD to 3,884.96 USD for that period.",
+      "column": "amount",
+      "table": "expenses_2025",
+      "score": -3.09
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total amount on 2025-06-29 was 2,905.83 USD, above the expected range of 0 USD to 2,895.34 USD for that period.",
+      "column": "amount",
+      "table": "expenses_2025",
+      "score": 3.02
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "expenses_anomalies@3.5",
+   "category": "ANOMALIES",
+   "input": {
+    "dataset": "expenses_anomalies",
+    "threshold": 3.5
+   },
+   "expected": {
+    "planted": 10
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "amount",
+       "row_ids": [
+        516
+       ]
+      },
+      "findings": 1,
+      "explanation": "Amount in source row 516 is 19,503.52 USD, above the expected range of 3.59 USD to 11,292.65 USD."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "amount",
+       "row_ids": [
+        393
+       ]
+      },
+      "findings": 1,
+      "explanation": "Amount in source row 393 is 21,154.34 USD, above the expected range of 3.59 USD to 11,292.65 USD."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "amount",
+       "row_ids": [
+        29
+       ]
+      },
+      "findings": 1,
+      "explanation": "Amount in source row 29 is 29,304.64 USD, above the expected range of 3.59 USD to 11,292.65 USD."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "amount",
+       "row_ids": [
+        1350
+       ]
+      },
+      "findings": 1,
+      "explanation": "Amount in source row 1350 is 23,010.38 USD, above the expected range of 3.59 USD to 11,292.65 USD."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "INVALID_VALUE",
+       "column": "tax_rate",
+       "row_ids": [
+        1319
+       ]
+      },
+      "findings": 1,
+      "explanation": "Tax rate in source row 1319 is 230.0%, although percentages normally lie between 0% and 100% and 99.8% of the values do."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "INVALID_VALUE",
+       "column": "tax_rate",
+       "row_ids": [
+        1420
+       ]
+      },
+      "findings": 1,
+      "explanation": "Tax rate in source row 1420 is 230.0%, although percentages normally lie between 0% and 100% and 99.8% of the values do."
+     },
+     {
+      "detector": "RARE_CATEGORY",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "RARE_CATEGORY",
+       "column": "category",
+       "value": "Travle"
+      },
+      "findings": 1,
+      "explanation": "Category “Travle” occurs in 3 rows and looks like “Travel”, which occurs in 315. Probably a typing error or an inconsistent label."
+     },
+     {
+      "detector": "MISSING_SPIKE",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "MISSING_SPIKE",
+       "column": "approved_by",
+       "start": "2025-07-01",
+       "end": "2025-07-31"
+      },
+      "findings": 1,
+      "explanation": "Approved by is empty in 56% of the rows from 2025-06-30 to 2025-08-03, compared with 8.1% overall."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        1382,
+        1383
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 1382 and 1383 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        612,
+        613
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 612 and 613 are identical in every column. If this is the same record entered twice, totals are too high."
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "expenses_anomalies@4.0",
+   "category": "ANOMALIES",
+   "input": {
+    "dataset": "expenses_anomalies",
+    "threshold": 4.0
+   },
+   "expected": {
+    "planted": 10
+   },
+   "actual": {
+    "records": [
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "FN",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "amount",
+       "row_ids": [
+        516
+       ]
+      },
+      "findings": 0,
+      "explanation": null
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "amount",
+       "row_ids": [
+        393
+       ]
+      },
+      "findings": 1,
+      "explanation": "Amount in source row 393 is 21,154.34 USD, above the expected range of 1.63 USD to 19,725.01 USD."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "amount",
+       "row_ids": [
+        29
+       ]
+      },
+      "findings": 1,
+      "explanation": "Amount in source row 29 is 29,304.64 USD, above the expected range of 1.63 USD to 19,725.01 USD."
+     },
+     {
+      "detector": "NUMERIC_OUTLIER",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "NUMERIC_OUTLIER",
+       "column": "amount",
+       "row_ids": [
+        1350
+       ]
+      },
+      "findings": 1,
+      "explanation": "Amount in source row 1350 is 23,010.38 USD, above the expected range of 1.63 USD to 19,725.01 USD."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "INVALID_VALUE",
+       "column": "tax_rate",
+       "row_ids": [
+        1319
+       ]
+      },
+      "findings": 1,
+      "explanation": "Tax rate in source row 1319 is 230.0%, although percentages normally lie between 0% and 100% and 99.8% of the values do."
+     },
+     {
+      "detector": "INVALID_VALUE",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "INVALID_VALUE",
+       "column": "tax_rate",
+       "row_ids": [
+        1420
+       ]
+      },
+      "findings": 1,
+      "explanation": "Tax rate in source row 1420 is 230.0%, although percentages normally lie between 0% and 100% and 99.8% of the values do."
+     },
+     {
+      "detector": "RARE_CATEGORY",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "RARE_CATEGORY",
+       "column": "category",
+       "value": "Travle"
+      },
+      "findings": 1,
+      "explanation": "Category “Travle” occurs in 3 rows and looks like “Travel”, which occurs in 315. Probably a typing error or an inconsistent label."
+     },
+     {
+      "detector": "MISSING_SPIKE",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "MISSING_SPIKE",
+       "column": "approved_by",
+       "start": "2025-07-01",
+       "end": "2025-07-31"
+      },
+      "findings": 1,
+      "explanation": "Approved by is empty in 56% of the rows from 2025-06-30 to 2025-08-03, compared with 8.1% overall."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        1382,
+        1383
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 1382 and 1383 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "DUPLICATE_ROW",
+      "outcome": "TP",
+      "expected": {
+       "table": "expenses_2025",
+       "detector": "DUPLICATE_ROW",
+       "column": null,
+       "row_ids": [
+        612,
+        613
+       ]
+      },
+      "findings": 1,
+      "explanation": "Source rows 612 and 613 are identical in every column. If this is the same record entered twice, totals are too high."
+     },
+     {
+      "detector": "GROUP_OUTLIER",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Amount in source row 516 is 19,503.52 USD, far above the expected range of 0 USD to 1,200.66 USD for category Software.",
+      "column": "amount",
+      "table": "expenses_2025",
+      "score": 90.31
+     },
+     {
+      "detector": "TIME_SERIES",
+      "outcome": "FP",
+      "expected": null,
+      "findings": 1,
+      "explanation": "Total amount on 2025-04-15 was 20,156.99 USD, well above the expected range of 0 USD to 3,703.62 USD for that period.",
+      "column": "amount",
+      "table": "expenses_2025",
+      "score": 30.01
+     }
+    ]
+   },
+   "outcome": "SCORED",
+   "detail": {}
+  },
+  {
+   "key": "request-01",
+   "category": "REQUEST",
+   "input": {
+    "question": "Are there any anomalies in daily revenue?",
+    "dataset": "sales"
+   },
+   "expected": {
+    "detectors": [
+     "TIME_SERIES"
+    ],
+    "measure": [
+     "revenue"
+    ],
+    "granularity": [
+     "DAY"
+    ],
+    "group_by": [
+     null
+    ],
+    "aggregation": [
+     null,
+     "SUM"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "TIME_SERIES"
+    ],
+    "table": "sales",
+    "measure": "revenue",
+    "aggregation": "SUM",
+    "time_column": "order_date",
+    "granularity": "DAY",
+    "group_by": null,
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1454
+    }
+   }
+  },
+  {
+   "key": "request-02",
+   "category": "REQUEST",
+   "input": {
+    "question": "Any unusual days in revenue?",
+    "dataset": "sales"
+   },
+   "expected": {
+    "detectors": [
+     "TIME_SERIES"
+    ],
+    "measure": [
+     "revenue"
+    ],
+    "granularity": [
+     "DAY",
+     "AUTO",
+     null
+    ],
+    "group_by": [
+     null
+    ],
+    "aggregation": [
+     null,
+     "SUM"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "TIME_SERIES"
+    ],
+    "table": "sales",
+    "measure": "revenue",
+    "aggregation": "SUM",
+    "time_column": "order_date",
+    "granularity": "DAY",
+    "group_by": null,
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1160
+    }
+   }
+  },
+  {
+   "key": "request-03",
+   "category": "REQUEST",
+   "input": {
+    "question": "Find unusual weeks in quantity",
+    "dataset": "sales"
+   },
+   "expected": {
+    "detectors": [
+     "TIME_SERIES"
+    ],
+    "measure": [
+     "quantity"
+    ],
+    "granularity": [
+     "WEEK"
+    ],
+    "group_by": [
+     null
+    ],
+    "aggregation": [
+     null,
+     "SUM"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "TIME_SERIES"
+    ],
+    "table": "sales",
+    "measure": "quantity",
+    "aggregation": "SUM",
+    "time_column": "order_date",
+    "granularity": "WEEK",
+    "group_by": null,
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1020
+    }
+   }
+  },
+  {
+   "key": "request-04",
+   "category": "REQUEST",
+   "input": {
+    "question": "Are there unusual months in total revenue?",
+    "dataset": "sales"
+   },
+   "expected": {
+    "detectors": [
+     "TIME_SERIES"
+    ],
+    "measure": [
+     "revenue"
+    ],
+    "granularity": [
+     "MONTH"
+    ],
+    "group_by": [
+     null
+    ],
+    "aggregation": [
+     null,
+     "SUM"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "TIME_SERIES"
+    ],
+    "table": "sales",
+    "measure": "revenue",
+    "aggregation": "SUM",
+    "time_column": "order_date",
+    "granularity": "MONTH",
+    "group_by": null,
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1051
+    }
+   }
+  },
+  {
+   "key": "request-05",
+   "category": "REQUEST",
+   "input": {
+    "question": "Outliers in discount by region",
+    "dataset": "sales"
+   },
+   "expected": {
+    "detectors": [
+     "GROUP_OUTLIER"
+    ],
+    "measure": [
+     "discount"
+    ],
+    "group_by": [
+     "region"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "GROUP_OUTLIER"
+    ],
+    "table": "sales",
+    "measure": "discount",
+    "aggregation": null,
+    "time_column": null,
+    "granularity": null,
+    "group_by": "region",
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1076
+    }
+   }
+  },
+  {
+   "key": "request-06",
+   "category": "REQUEST",
+   "input": {
+    "question": "Show outliers in unit price",
+    "dataset": "sales"
+   },
+   "expected": {
+    "detectors": [
+     "NUMERIC_OUTLIER"
+    ],
+    "measure": [
+     "unit_price"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "NUMERIC_OUTLIER"
+    ],
+    "table": "sales",
+    "measure": "unit_price",
+    "aggregation": null,
+    "time_column": null,
+    "granularity": null,
+    "group_by": null,
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1102
+    }
+   }
+  },
+  {
+   "key": "request-07",
+   "category": "REQUEST",
+   "input": {
+    "question": "Are there strange revenue values within a product category?",
+    "dataset": "sales"
+   },
+   "expected": {
+    "detectors": [
+     "GROUP_OUTLIER"
+    ],
+    "measure": [
+     "revenue"
+    ],
+    "group_by": [
+     "product_category"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "GROUP_OUTLIER"
+    ],
+    "table": "sales",
+    "measure": "revenue",
+    "aggregation": null,
+    "time_column": null,
+    "granularity": null,
+    "group_by": "product_category",
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1046
+    }
+   }
+  },
+  {
+   "key": "request-08",
+   "category": "REQUEST",
+   "input": {
+    "question": "Any abnormal quantities?",
+    "dataset": "sales"
+   },
+   "expected": {
+    "detectors": [
+     "NUMERIC_OUTLIER"
+    ],
+    "measure": [
+     "quantity"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "NUMERIC_OUTLIER"
+    ],
+    "table": "sales",
+    "measure": "quantity",
+    "aggregation": null,
+    "time_column": null,
+    "granularity": null,
+    "group_by": null,
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1104
+    }
+   }
+  },
+  {
+   "key": "request-09",
+   "category": "REQUEST",
+   "input": {
+    "question": "Unusual daily revenue per region",
+    "dataset": "sales"
+   },
+   "expected": {
+    "detectors": [
+     "TIME_SERIES"
+    ],
+    "measure": [
+     "revenue"
+    ],
+    "group_by": [
+     "region"
+    ],
+    "aggregation": [
+     null,
+     "SUM"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "TIME_SERIES"
+    ],
+    "table": "sales",
+    "measure": "revenue",
+    "aggregation": "SUM",
+    "time_column": "order_date",
+    "granularity": "DAY",
+    "group_by": "region",
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1095
+    }
+   }
+  },
+  {
+   "key": "request-10",
+   "category": "REQUEST",
+   "input": {
+    "question": "Are there irregular duplicate rows?",
+    "dataset": "sales"
+   },
+   "expected": {
+    "detectors": [
+     "DUPLICATE_ROW"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "DUPLICATE_ROW"
+    ],
+    "table": "sales",
+    "measure": null,
+    "aggregation": null,
+    "time_column": null,
+    "granularity": null,
+    "group_by": null,
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1043
+    }
+   }
+  },
+  {
+   "key": "request-11",
+   "category": "REQUEST",
+   "input": {
+    "question": "Find strange or misspelled region names",
+    "dataset": "sales"
+   },
+   "expected": {
+    "detectors": [
+     "RARE_CATEGORY"
+    ],
+    "measure": [
+     null
+    ],
+    "group_by": [
+     null,
+     "region"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "RARE_CATEGORY"
+    ],
+    "table": "sales",
+    "measure": null,
+    "aggregation": null,
+    "time_column": null,
+    "granularity": null,
+    "group_by": null,
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1064
+    }
+   }
+  },
+  {
+   "key": "request-12",
+   "category": "REQUEST",
+   "input": {
+    "question": "Outliers in salary",
+    "dataset": "hr"
+   },
+   "expected": {
+    "detectors": [
+     "NUMERIC_OUTLIER"
+    ],
+    "table": [
+     "employees"
+    ],
+    "measure": [
+     "salary"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "NUMERIC_OUTLIER"
+    ],
+    "table": "employees",
+    "measure": "salary",
+    "aggregation": null,
+    "time_column": null,
+    "granularity": null,
+    "group_by": null,
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1250
+    }
+   }
+  },
+  {
+   "key": "request-13",
+   "category": "REQUEST",
+   "input": {
+    "question": "Unusual salaries for a job title",
+    "dataset": "hr"
+   },
+   "expected": {
+    "detectors": [
+     "GROUP_OUTLIER"
+    ],
+    "measure": [
+     "salary"
+    ],
+    "group_by": [
+     "job_title"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "NUMERIC_OUTLIER"
+    ],
+    "table": "employees",
+    "measure": "salary",
+    "aggregation": null,
+    "time_column": null,
+    "granularity": null,
+    "group_by": "job_title",
+    "not_applied": ""
+   },
+   "outcome": "INCORRECT",
+   "detail": {
+    "wrong": [
+     "detectors"
+    ],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1079
+    }
+   }
+  },
+  {
+   "key": "request-14",
+   "category": "REQUEST",
+   "input": {
+    "question": "Any anomalies like impossible hire dates?",
+    "dataset": "hr"
+   },
+   "expected": {
+    "detectors": [
+     "INVALID_VALUE"
+    ],
+    "measure": [
+     null
+    ],
+    "table": [
+     null,
+     "employees"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "INVALID_VALUE"
+    ],
+    "table": "employees",
+    "measure": null,
+    "aggregation": null,
+    "time_column": null,
+    "granularity": null,
+    "group_by": null,
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1019
+    }
+   }
+  },
+  {
+   "key": "request-15",
+   "category": "REQUEST",
+   "input": {
+    "question": "Unusual expense amounts",
+    "dataset": "expenses"
+   },
+   "expected": {
+    "detectors": [
+     "NUMERIC_OUTLIER"
+    ],
+    "table": [
+     "expenses_2025"
+    ],
+    "measure": [
+     "amount"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "NUMERIC_OUTLIER"
+    ],
+    "table": "expenses_2025",
+    "measure": "amount",
+    "aggregation": "SUM",
+    "time_column": null,
+    "granularity": null,
+    "group_by": null,
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1333
+    }
+   }
+  },
+  {
+   "key": "request-16",
+   "category": "REQUEST",
+   "input": {
+    "question": "Are there anomalies in weekly expenses?",
+    "dataset": "expenses"
+   },
+   "expected": {
+    "detectors": [
+     "TIME_SERIES"
+    ],
+    "measure": [
+     "amount"
+    ],
+    "granularity": [
+     "WEEK"
+    ],
+    "group_by": [
+     null
+    ],
+    "aggregation": [
+     null,
+     "SUM"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "TIME_SERIES"
+    ],
+    "table": "expenses_2025",
+    "measure": "amount",
+    "aggregation": "SUM",
+    "time_column": "date",
+    "granularity": "WEEK",
+    "group_by": null,
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1191
+    }
+   }
+  },
+  {
+   "key": "request-17",
+   "category": "REQUEST",
+   "input": {
+    "question": "Outliers in amount by category",
+    "dataset": "expenses"
+   },
+   "expected": {
+    "detectors": [
+     "GROUP_OUTLIER"
+    ],
+    "measure": [
+     "amount"
+    ],
+    "group_by": [
+     "category"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "GROUP_OUTLIER"
+    ],
+    "table": "expenses_2025",
+    "measure": "amount",
+    "aggregation": null,
+    "time_column": null,
+    "granularity": null,
+    "group_by": "category",
+    "not_applied": ""
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1097
+    }
+   }
+  },
+  {
+   "key": "request-18",
+   "category": "REQUEST",
+   "input": {
+    "question": "Is there an unusual gap with missing approvers?",
+    "dataset": "expenses"
+   },
+   "expected": {
+    "detectors": [
+     "MISSING_SPIKE"
+    ],
+    "measure": [
+     null
+    ],
+    "table": [
+     null,
+     "expenses_2025"
+    ]
+   },
+   "actual": {
+    "kind": "scan",
+    "detectors": [
+     "MISSING_SPIKE"
+    ],
+    "table": "expenses_2025",
+    "measure": null,
+    "aggregation": null,
+    "time_column": null,
+    "granularity": null,
+    "group_by": null,
+    "not_applied": "approver"
+   },
+   "outcome": "CORRECT",
+   "detail": {
+    "wrong": [],
+    "reason": null,
+    "timings": {
+     "llm_ms": 1123
+    }
+   }
+  }
+ ]
+}

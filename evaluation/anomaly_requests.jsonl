@@ -1,0 +1,18 @@
+{"id": "request-01", "dataset": "sales", "question": "Are there any anomalies in daily revenue?", "expected": {"detectors": ["TIME_SERIES"], "measure": ["revenue"], "granularity": ["DAY"], "group_by": [null], "aggregation": [null, "SUM"]}}
+{"id": "request-02", "dataset": "sales", "question": "Any unusual days in revenue?", "expected": {"detectors": ["TIME_SERIES"], "measure": ["revenue"], "granularity": ["DAY", "AUTO", null], "group_by": [null], "aggregation": [null, "SUM"]}}
+{"id": "request-03", "dataset": "sales", "question": "Find unusual weeks in quantity", "expected": {"detectors": ["TIME_SERIES"], "measure": ["quantity"], "granularity": ["WEEK"], "group_by": [null], "aggregation": [null, "SUM"]}}
+{"id": "request-04", "dataset": "sales", "question": "Are there unusual months in total revenue?", "expected": {"detectors": ["TIME_SERIES"], "measure": ["revenue"], "granularity": ["MONTH"], "group_by": [null], "aggregation": [null, "SUM"]}}
+{"id": "request-05", "dataset": "sales", "question": "Outliers in discount by region", "expected": {"detectors": ["GROUP_OUTLIER"], "measure": ["discount"], "group_by": ["region"]}}
+{"id": "request-06", "dataset": "sales", "question": "Show outliers in unit price", "expected": {"detectors": ["NUMERIC_OUTLIER"], "measure": ["unit_price"]}}
+{"id": "request-07", "dataset": "sales", "question": "Are there strange revenue values within a product category?", "expected": {"detectors": ["GROUP_OUTLIER"], "measure": ["revenue"], "group_by": ["product_category"]}}
+{"id": "request-08", "dataset": "sales", "question": "Any abnormal quantities?", "expected": {"detectors": ["NUMERIC_OUTLIER"], "measure": ["quantity"]}}
+{"id": "request-09", "dataset": "sales", "question": "Unusual daily revenue per region", "expected": {"detectors": ["TIME_SERIES"], "measure": ["revenue"], "group_by": ["region"], "aggregation": [null, "SUM"]}}
+{"id": "request-10", "dataset": "sales", "question": "Are there irregular duplicate rows?", "expected": {"detectors": ["DUPLICATE_ROW"]}}
+{"id": "request-11", "dataset": "sales", "question": "Find strange or misspelled region names", "expected": {"detectors": ["RARE_CATEGORY"], "measure": [null], "group_by": [null, "region"]}}
+{"id": "request-12", "dataset": "hr", "question": "Outliers in salary", "expected": {"detectors": ["NUMERIC_OUTLIER"], "table": ["employees"], "measure": ["salary"]}}
+{"id": "request-13", "dataset": "hr", "question": "Unusual salaries for a job title", "expected": {"detectors": ["GROUP_OUTLIER"], "measure": ["salary"], "group_by": ["job_title"]}}
+{"id": "request-14", "dataset": "hr", "question": "Any anomalies like impossible hire dates?", "expected": {"detectors": ["INVALID_VALUE"], "measure": [null], "table": [null, "employees"]}}
+{"id": "request-15", "dataset": "expenses", "question": "Unusual expense amounts", "expected": {"detectors": ["NUMERIC_OUTLIER"], "table": ["expenses_2025"], "measure": ["amount"]}}
+{"id": "request-16", "dataset": "expenses", "question": "Are there anomalies in weekly expenses?", "expected": {"detectors": ["TIME_SERIES"], "measure": ["amount"], "granularity": ["WEEK"], "group_by": [null], "aggregation": [null, "SUM"]}}
+{"id": "request-17", "dataset": "expenses", "question": "Outliers in amount by category", "expected": {"detectors": ["GROUP_OUTLIER"], "measure": ["amount"], "group_by": ["category"]}}
+{"id": "request-18", "dataset": "expenses", "question": "Is there an unusual gap with missing approvers?", "expected": {"detectors": ["MISSING_SPIKE"], "measure": [null], "table": [null, "expenses_2025"]}}

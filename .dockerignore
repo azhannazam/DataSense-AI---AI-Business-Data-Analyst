@@ -1,0 +1,15 @@
+**/.venv
+**/node_modules
+**/__pycache__
+**/*.egg-info
+**/.mypy_cache
+**/.ruff_cache
+.git
+.claude
+.env
+data
+docs
+frontend
+tests
+evaluation/results/*
+!evaluation/results/.gitkeep
