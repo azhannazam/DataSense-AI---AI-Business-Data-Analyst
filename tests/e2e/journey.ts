@@ -30,6 +30,7 @@ test("a new user's journey with the real model", async ({ page }) => {
   });
   const shot = async (name: string) => {
     await expect(page.getByText("Pinned to the dashboard")).toHaveCount(0); // fast answers show two at once
+    await page.waitForTimeout(700); // charts on the dashboard start to refresh a moment after they appear
     await expect(page.locator("[aria-busy=true]")).toHaveCount(0); // a chart that refreshes is faded
     await expect(page.getByText("Checking…")).toHaveCount(0);
     await page.mouse.move(0, 0);
