@@ -10,7 +10,7 @@ What was built in each phase, how it was tested, and what is open. Each phase ha
 | 4 Charts and summary | done | [report](qa/phase-4.md), [retest](qa/phase-3-5-retest.md), [second retest](qa/phase-4-5-second-retest.md) | M4 met, with issues |
 | 5 Anomaly detection | done | [report](qa/phase-5.md), [retest](qa/phase-3-5-retest.md), [second retest](qa/phase-4-5-second-retest.md) | M5 met, with issues |
 | 6 Dashboard, evaluation, quality | done | [report](qa/phase-6.md), [retest](qa/phase-6-retest.md) | M6 met |
-| 7 Deployment and documentation | done, except the video and the release | [report](qa/phase-7.md), [retest](qa/phase-7-retest.md) | **open** |
+| 7 Deployment and documentation | done, except the release | [report](qa/phase-7.md), [retest](qa/phase-7-retest.md) | **open** |
 
 ## Latest checks
 
@@ -24,7 +24,10 @@ What was built in each phase, how it was tested, and what is open. Each phase ha
 | Browser tests, desktop and phone size | all 23 passed |
 | Journey with the real model, in Docker | passed, all figures as expected; the screenshots are from this run. The images were built again after the QA; they start and answer a question with the real model, but the whole journey was not repeated |
 | Docker | both images build and start; data survives a restart; only the frontend is published, on 127.0.0.1 |
-| CI on GitHub | all five jobs passed for the first commit |
+| CI on GitHub | all five jobs passed |
+| Real phone, on the same Wi-Fi | passed, tested by the project owner on 2026-12-22 |
+| Use without internet | passed, tested by the project owner on 2026-12-22 |
+| Demo video | [docs/demo.mp4](demo.mp4), recorded with the real model in a separate installation |
 | Safety, real model | 0 violations in 39 attacks |
 | Anomalies, real model | precision 0.91, recall 1.00, F1 0.95; 17 of 18 requests in words |
 | NL-to-SQL, real model | 63 of 69 correct (91.3%); 62 of 69 (89.9%) before the fix of a misleading message of the guard, see [evaluation](evaluation.md) |
@@ -86,5 +89,5 @@ What was built in each phase, how it was tested, and what is open. Each phase ha
 ## Open
 
 - M7: the points under "Not done".
-- Not done: a real phone, use with the network switched off, the demo video, the v1.0.0 tag.
+- Not done: the v1.0.0 tag.
 - Known and accepted: "the 3 lowest" does not mention other rows with the same value; a few complete results are described as "among these rows"; the model can write valid SQL for a slightly different question; a column such as `delivery_day` is read as a label and gets no chart; an unusual value in a very small group or a typing error in more than 1% of the rows is not found; "How many orders have an unusual status?" starts a scan; after a page reload, "Ask something new instead" must be chosen again.

@@ -4,6 +4,10 @@ Upload a spreadsheet and ask questions about it in plain English. DataSense AI w
 
 ![An answer with its summary, chart, table and SQL](docs/screenshots/ask.png)
 
+**Demo video (2 min 20 s):** [watch docs/demo.mp4](docs/demo.mp4). Recorded with the real model on the computer named in section 9; the waits for answers are real.
+
+[![Demo video](docs/screenshots/demo-poster.png)](docs/demo.mp4)
+
 ## 1. What problem does it solve?
 
 Business data sits in spreadsheets. Answering "which region sold most last quarter?" takes a pivot table, a formula, or someone who has time. Online AI tools can answer, but the file has to leave the company, and a chat model that does the arithmetic itself can invent a number.
