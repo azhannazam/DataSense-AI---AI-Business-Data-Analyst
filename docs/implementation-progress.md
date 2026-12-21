@@ -10,7 +10,7 @@ What was built in each phase, how it was tested, and what is open. Each phase ha
 | 4 Charts and summary | done | [report](qa/phase-4.md), [retest](qa/phase-3-5-retest.md), [second retest](qa/phase-4-5-second-retest.md) | M4 met, with issues |
 | 5 Anomaly detection | done | [report](qa/phase-5.md), [retest](qa/phase-3-5-retest.md), [second retest](qa/phase-4-5-second-retest.md) | M5 met, with issues |
 | 6 Dashboard, evaluation, quality | done | [report](qa/phase-6.md), [retest](qa/phase-6-retest.md) | M6 met |
-| 7 Deployment and documentation | done, except the release | [report](qa/phase-7.md), [retest](qa/phase-7-retest.md) | **open** |
+| 7 Deployment and documentation | done | [report](qa/phase-7.md), [retest](qa/phase-7-retest.md) | M7 met, released as v1.0.0 |
 
 ## Latest checks
 
@@ -88,6 +88,4 @@ What was built in each phase, how it was tested, and what is open. Each phase ha
 
 ## Open
 
-- M7: the points under "Not done".
-- Not done: the v1.0.0 tag.
 - Known and accepted: "the 3 lowest" does not mention other rows with the same value; a few complete results are described as "among these rows"; the model can write valid SQL for a slightly different question; a column such as `delivery_day` is read as a label and gets no chart; an unusual value in a very small group or a typing error in more than 1% of the rows is not found; "How many orders have an unusual status?" starts a scan; after a page reload, "Ask something new instead" must be chosen again.
